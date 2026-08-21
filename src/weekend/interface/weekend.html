@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="style/general.css">
+    <link rel="stylesheet" href="style/nav.css">
+    <link rel="stylesheet" href="style/aside.css">
+    <link rel="stylesheet" href="style/main.css">
+
+    <title>Document</title>
+</head>
+
+<body>
+    
+    <aside>
+
+            <h2>Montagem</h2>
+
+            <fieldset>
+                <legend>Dia da reunião:</legend>
+
+                <label>
+                    <input type="radio" name="dia" value="6">
+                    Sábado
+                </label>
+
+                <label>
+                    <input type="radio" name="dia" value="0" checked>
+                    Domingo
+                </label>
+            </fieldset>
+
+            <label for="mes">Selecione o mês:</label>
+
+            <select name="mes" id="mes">
+                <option value="0">Janeiro</option>
+                <option value="1">Fevereiro</option>
+                <option value="2">Março</option>
+                <option value="3">Abril</option>
+                <option value="4">Maio</option>
+                <option value="5">Junho</option>
+                <option value="6">Julho</option>
+                <option value="7">Agosto</option>
+                <option value="8">Setembro</option>
+                <option value="9">Outubro</option>
+                <option value="10">Novembro</option>
+                <option value="11">Dezembro</option>
+            </select>
+
+            <fieldset>
+                <legend>Deseja adicionar imagem?</legend>
+
+                <label>
+                    <input type="radio" name="imagem" value="sim">
+                    Sim
+                </label>
+
+                <label>
+                    <input type="radio" name="imagem" value="nao" checked>
+                    Não
+                </label>
+            </fieldset>
+
+            <button type="submit">Enviar</button>
+
+    </aside>
+
+    <main>
+
+         <nav>
+            <div class="actions"></div>
+            <div class="actions"></div>
+            <div class="actions"></div>
+            <div class="actions"></div>
+            <div class="actions"></div>
+            <div class="actions"></div>
+        </nav>  
+
+        <section id="papers">
+
+        </section>
+    
+    </main>
+
+    <template>
+        
+        <table>
+
+            <caption></caption>
+            <thead>
+                <tr>
+                    <th>Data</th>
+                    <th>Tema</th>
+                    <th>Orador</th>
+                </tr>
+            </thead>
+             <tbody>
+
+                <tr>
+                    <td contenteditable="true"></td>
+                    <td contenteditable="true"></td>
+                    <td contenteditable="true"></td>
+                </tr>
+                
+            </tbody>
+
+        </table>
+        
+    </template>
+
+    <script src="../logic/listeners.js" type="module"></script>
+</body>
+
+</html>
