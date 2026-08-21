@@ -6,11 +6,10 @@ export function buildTable(monthName,dates,img){
     .querySelector(`table`).cloneNode(true)
 
     table.querySelector(`caption`).textContent = monthName
+
     addlines(table,dates)
-
     if(img) addSpaceto_img()
-
-    addon_html(table)
+    addon_sheet(table)
   
 }
 
@@ -38,22 +37,38 @@ function creatLines(){
     return tr
 }
 
-function addon_html(table){
+function addon_sheet(table){
 
-    console.log(table);
-
-    const div = document.createElement(`div`)
-    div.classList.add(`a4`) 
-    
-    div.appendChild(table)
+    const sheet = setSheet()
+    sheet.appendChild(table)
 
     document.getElementById(`papers`)
-    .appendChild(div)
+    .appendChild(sheet)
 
 }
+
+function setSheet(){
+  
+    const sheets = [...document.querySelectorAll(`div.a4`)]
+    const sheetSpace = sheets?.find(e => {
+        return e.querySelectorAll('table').length == 1
+    }) 
+
+    if(!sheetSpace){
+        const Newsheet = document.createElement(`div`)
+        Newsheet.classList.add(`a4`) 
+        return Newsheet
+    }
+    return sheetSpace
+}
+
 
 function addSpaceto_img(){
 
 
     
 }
+
+// Faça um novo arquivo apenas para editar coisas da folha
+// como a adição de imagens ou se ja tem o mes selecionado e coisas do tipo
+// 
