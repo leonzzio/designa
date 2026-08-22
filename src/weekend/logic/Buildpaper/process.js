@@ -1,23 +1,24 @@
+import { addon_sheet, tableExist } from "../sheet/sheetManage.js"
 import { buildTable } from "./table.js"
 
-export function processDatas(month,day,img){
+export function processDatas(month,day){
 
     const year = new Date().getFullYear()
 
-    const daypositions = setday_Position(year,month,day)
     const monthName = Takemonth_Name(year,month)
+    if(tableExist(monthName)) return
+
+    const daypositions = setday_Position(year,month,day)
     const datestrings = setdate_Strings(daypositions,month,year)
 
-    buildTable(monthName,datestrings,img)
+    const table = buildTable(monthName,datestrings)
+    addon_sheet(table)
 }
 
 function setday_Position(year,month,day){
  
     const positions = [];
     const Daysat_month = new Date(year ,month + 1 ,0).getDate()
-    // i am using 0 here with the month + 1 to go forward one month 
-    // and the value 0 take the last day of the past month, 
-    // in this way i can know how much day the past month have
 
     for(let date = 1;date <= Daysat_month; date++){
         const actualday = new Date(year, month, date);
@@ -29,10 +30,8 @@ function setday_Position(year,month,day){
 function Takemonth_Name(year,month){
 
     const data = new Date(year,month,1)
-    const monthName = data
-    .toLocaleString("pt-BR", { month: "long" }).toUpperCase();
+    return data.toLocaleString("pt-BR", { month: "long" }).toUpperCase();
 
-    return monthName
 }
 
 function setdate_Strings(positions,month,year){
