@@ -15,10 +15,11 @@ export function processDatas(month,day){
     addon_sheet(table)
 }
 
+// Revise essa função, ela ta entrendo um fevereiro com 29 dias
 function setday_Position(year,month,day){
  
     const positions = [];
-    const Daysat_month = new Date(year ,month + 1 ,0).getDate()
+    const Daysat_month = new Date(year ,month + 1,0).getDate()
 
     for(let date = 1;date <= Daysat_month; date++){
         const actualday = new Date(year, month, date);

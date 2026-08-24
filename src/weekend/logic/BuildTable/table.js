@@ -1,3 +1,4 @@
+import { CreatTable_slot } from "../state_control/Savestate.js"
 import { Template_Manage } from "../utilities.js"
 
 export function buildTable(monthName,dates){
@@ -8,6 +9,7 @@ export function buildTable(monthName,dates){
     addLines(table,dates)
     addDates(table,dates)
 
+    CreatTable_slot(monthName,dates)
     return table
 }
 

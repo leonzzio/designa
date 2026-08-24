@@ -16,6 +16,16 @@ function createWindow(){
     win.loadFile('src/menu/interface/menu.html');
 }
 
+ipcMain.handle(`fetch`, async (value,local)=>{
+
+    // analise bem quais variaveis esse canal recebe
+    // ele deve ser felxivel para direcionar fluxo de informação 
+    // tanto para /Db, /scraping e /Logs 
+
+})
+
+
+
 app.whenReady().then(createWindow);  
 
 // Talvez o ideal seja ter um arquivo dedicado a handles
