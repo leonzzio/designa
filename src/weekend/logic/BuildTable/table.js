@@ -1,4 +1,4 @@
-import { CreatTable_slot } from "../state_control/Savestate.js"
+import { TablesState_tools } from "../state_control/tableState_control.js"
 import { Template_Manage } from "../utilities.js"
 
 export function buildTable(monthName,dates){
@@ -9,7 +9,7 @@ export function buildTable(monthName,dates){
     addLines(table,dates)
     addDates(table,dates)
 
-    CreatTable_slot(monthName,dates)
+    TablesState_tools.CreatSlot(monthName,dates)
     return table
 }
 
@@ -31,7 +31,6 @@ function creatLines(){
         const td = document.createElement(`td`)
         td.contentEditable = true;
         tr.appendChild(td)
-
     }
     return tr
 }

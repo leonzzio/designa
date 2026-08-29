@@ -86,6 +86,7 @@ table {
     table-layout: fixed;
 
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.408);
+    transition: opacity 0.35s ease, transform 0.35s ease;
     
 }
  
@@ -156,7 +157,6 @@ table th {
     background-color: #f2f2f2;
 }
 
-
 /* ==================================================
    TDS E TR
    ================================================== */
@@ -183,6 +183,38 @@ table td[contenteditable="true"] {
 }
 
 table tr{
+  
     height: 20px ;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+
 }
+
+/* ==================================================
+   TABLE FEATURES
+   ================================================== */
+
+   /* REMOVE */
+
+table.remove:has(th:hover) {
+    background-color: #ffcccc;
+}
+
+table.remove:has(th:hover) th,
+table.remove:has(th:hover) td {
+    background-color: #ffcccc;
+}
+
+table.remove tr:hover td {
+    background-color: #ffcccc;
+}   
  
+   /* ADD */
+
+
+table.addLine:hover th,
+table.addLine:hover td {
+    background-color: #ccffcc;
+}
+
+ 
+/* cor para indicar erro ou que algo vai ser apagado = #ffcccc; */

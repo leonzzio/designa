@@ -4,7 +4,6 @@ import { buildTable } from "./table.js"
 export function processDatas(month,day){
 
     const year = new Date().getFullYear()
-
     const monthName = Takemonth_Name(year,month)
     if(tableExist(monthName)) return
 
@@ -13,9 +12,8 @@ export function processDatas(month,day){
 
     const table = buildTable(monthName,datestrings)
     addon_sheet(table)
-}
+} 
 
-// Revise essa função, ela ta entrendo um fevereiro com 29 dias
 function setday_Position(year,month,day){
  
     const positions = [];
@@ -44,7 +42,6 @@ function setdate_Strings(positions,month,year){
        
         const day = e <= 9? `0${e}` : e  
         const month = monthN <= 9? `0${monthN}` : monthN  
-
         datesStrings.push(`${day}/${month}`)
 
     });
