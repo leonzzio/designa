@@ -1,0 +1,43 @@
+import { missingTR } from "../state_control/generalState.js";
+import { Explication, updateElements_mark} from "../utilities.js";
+import { scale } from "./changeScale.js";
+import {addLine, removeclicked } from "./remove_add.js";
+
+export function dispatcher (path,clicked){
+
+    switch(path){
+
+        // this 4 is for the remove and add buttons
+
+        case "Table_remove": 
+            updateElements_mark(`remove`,`add`)
+            Explication(`remove`)
+        break;
+
+        case "Table_addLine":
+            updateElements_mark(`addLine`,`add`,missingTR())
+            Explication(`addLine`)
+        break;        
+
+        case "remove":
+            removeclicked(clicked)
+        break;
+      
+        case "addLine":
+            addLine(clicked)
+        break;
+
+        // ---------------------------
+
+        case "scale_up":
+            scale("+",clicked)
+        break;
+
+        case "scale_down":
+            scale("-",clicked)
+        break;
+    }
+}
+
+
+

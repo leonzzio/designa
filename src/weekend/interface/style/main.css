@@ -11,6 +11,7 @@ main {
     position: relative;
     overflow: auto;
 
+    --scale:1;
 }
 
 /* =========================
@@ -23,6 +24,8 @@ main {
 
     margin: 0%;
     padding: 0%;
+
+    zoom: var(--scale);
 
 }
 
@@ -40,6 +43,7 @@ main {
 
     margin-top: 80px;
     transform-origin: center;
+    zoom: var(--scale);
 
 }  
 
@@ -86,8 +90,7 @@ table {
     table-layout: fixed;
 
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.408);
-    transition: opacity 0.35s ease, transform 0.35s ease;
-    
+     
 }
  
 .table_emphasis {
@@ -182,21 +185,21 @@ table td[contenteditable="true"] {
     
 }
 
-table tr{
-  
-    height: 20px ;
+table tr,
+table th,
+table td{
     transition: opacity 0.35s ease, transform 0.35s ease;
-
 }
 
 /* ==================================================
    TABLE FEATURES
    ================================================== */
 
-   /* REMOVE */
+/* REMOVE */
 
-table.remove:has(th:hover) {
-    background-color: #ffcccc;
+table.remove {
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.74);
+    user-select: none;
 }
 
 table.remove:has(th:hover) th,
@@ -204,12 +207,17 @@ table.remove:has(th:hover) td {
     background-color: #ffcccc;
 }
 
+table.remove th:hover,
 table.remove tr:hover td {
     background-color: #ffcccc;
 }   
  
-   /* ADD */
+/* ADD */
 
+table.addLine {
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.74);
+    user-select: none;
+}
 
 table.addLine:hover th,
 table.addLine:hover td {

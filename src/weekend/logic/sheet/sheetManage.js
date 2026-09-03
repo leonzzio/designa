@@ -5,9 +5,8 @@ export function addon_sheet(table){
     const sheet = setSheet()
     sheet.appendChild(table)
 
-    document.getElementById(`papers`)
-    .appendChild(sheet)
-
+    document.getElementById(`papers`).appendChild(sheet)
+    focusONtable(table)
 }
 
 // sheetSpace looks for a spreadsheet that can accommodate more than one table.
@@ -20,9 +19,7 @@ function setSheet(){
         return e.querySelectorAll('table').length == 1
     }) 
 
-    if(!sheetSpace){
-        return Template_Manage(`div.a4`)
-    }
+    if(!sheetSpace) return Template_Manage(`div.a4`)
     return sheetSpace
 }
 

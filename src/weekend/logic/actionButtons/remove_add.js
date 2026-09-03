@@ -1,80 +1,47 @@
-import { checkTRLimit } from "../state_control/generalState.js";
+import { checkTRLimit, thereTable } from "../state_control/generalState.js";
 import {TablesState_tools } from "../state_control/tableState_control.js";
-import {markElements} from "../utilities.js";
-
+ 
 export function removeclicked(clicked){
 
-    const tag = clicked.tagName
-    if(tag ==`TH`){
-
+ 
+    if(clicked.tagName ==`TH`){
+ 
         const table = clicked.closest(`table`)
+        const a4 = table.closest(`div.a4`)
+
         TablesState_tools.DeleteTable(table)
-        applyAnimation(table)
-
+        table.remove() 
+        thereTable(a4)
+        
         return
     }
 
-    if(tag ==`TD`){
-
+    if(clicked.tagName ==`TD`){
+ 
         const tr = clicked.closest(`tr`)
+        tr.style.display = `none`
+        TablesState_tools.ChangeDisplay_State(clicked,false)
+        checkTRLimit(clicked,`none`)
 
-        cleantds(tr)
-        TablesState_tools.ChangeDisplay(clicked,false)
-        applyAnimation(tr)
-       
         return
     }
-
-    markElements(`remove`,`remove`)
 }
-
-
-function cleantds(tr){
-    [...tr.querySelectorAll(`td`)].forEach((e,i) => {
-        if(i > 0) e.textContent = " ";
-    });
-}
-
+ 
 // ----------
 
 export function addLine(clicked){
-
+ 
     const tr = clicked.closest(`tr`)
-    const table = tr.closest(`table`)
-
-    if(!table.classList.contains(`addLine`)) return
-
+    const table = tr?.closest(`table`)
+    if(!table) return
+ 
     const trNone = table.querySelector('tr[style*="display: none"]')
-    trNone.style.display = "";
+    if(!trNone) return
+ 
+    trNone.style.display = ``;
+    checkTRLimit(tr,`table-row`)
 
-    TablesState_tools.ChangeDisplay(trNone,true)
-    checkTRLimit(trNone,`table-row`)
+    TablesState_tools.ChangeDisplay_State(trNone,true)
 }
 
-// ----------
-// Aux functions
-
-// faça essa função ser mais geral, podendo receber diferentes animações
-// deve servir tanto para add como para remove
-// todas as ações executadas aqui devem receber alguma animação
-export function applyAnimation(element,Animation){
-
-    element.classList.add(`removeAnimation`)
-    element.addEventListener('transitionend', () => {
-
-        if(element.tagName == "TABLE") return element.remove()
-        
-        element.style.display = `none`
-        element.classList.remove(`removeAnimation`)
-
-        checkTRLimit(element,`none`)
-
-    }, { once: true });
-}
-
-// Ultima feature antes do commit
-
-// no tableState vc precisa fazer display:true quando addline for ativada
-
-// Depois disso faça um mapeamento de do caminho de funções que o script faz quando cada action é usada
-//  - faça isso para conseguir perceber melhorias e refinamentos na estrutura
+ 

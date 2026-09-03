@@ -56,13 +56,15 @@
     <main>
 
          <nav>
-            <div id="editingTable_remove">🗑️</div>
-            <div id="editingTable_addLine">👍</div>
-            <div></div>
-            <div></div>
+            <div id="Table_remove">🗑️</div>
+            <div id="Table_addLine">👍</div>
+            <div id="scale_up">➕</div>
+            <div id="scale_down">➖</div>
             <div></div>
             <div></div>
         </nav>  
+
+        <div class="explication"></div>
 
         <section id="papers">
 
@@ -102,9 +104,34 @@
             </tbody>
 
         </table>
+
+
+        <div id="explicationTemplate">
+
+            <p data-type="remove">
+                <span class="main-text">
+                    Passe o mouse sobre uma tabela e clique para excluir uma linha ou a tabela inteira
+                </span>
+
+                <span class="tip">
+                    (Excluir todas as linhas também excluirá a tabela.)
+                </span>
+            </p>
+
+            <p data-type="addLine">
+                <span class="main-text">
+                    Passe o mouse sobre uma tabela. Se ela ficar verde, clique para adicionar uma linha.
+                </span>
+
+                <span class="tip">
+                    (Cada tabela possui um limite de linhas)
+                </span>
+            </p>
+
+        </div>
         
     </template>
-
+   
     <script src="../logic/listeners.js" type="module"></script>
 </body>
 

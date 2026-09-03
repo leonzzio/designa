@@ -1,5 +1,5 @@
 import { addon_sheet, tableExist } from "../sheet/sheetManage.js"
-import { buildTable } from "./table.js"
+import { buildTable } from "./BuildTable.js"
 
 export function processDatas(month,day){
 

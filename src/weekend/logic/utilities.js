@@ -1,5 +1,4 @@
-import { Button_manage } from "./state_control/generalState.js"
-
+ 
 export function Template_Manage(query){
     return document.querySelector(`template`).content
     .querySelector(`${query}`).cloneNode(true)
@@ -7,24 +6,48 @@ export function Template_Manage(query){
 
 // -----------------------------------------
 
-// defined what do with the clicked element
-export function Mark(){  
+// mark and unmark those holded elements depends on the method
+export function updateElements_mark(mark,metho,refer){
+    const element = refer || document.querySelectorAll(`table`)
+    element.forEach(e=> e.classList[metho](mark)) 
+}
 
-    const activeButton = Button_manage()
-    if(!activeButton) return false
+// -----------------------------------------
+ 
+export function DeactivateButton(refer){
 
-    return activeButton.id.split(`_`)[1]
+    const button = refer || document.querySelector(`nav div.click`)
+    if(!button) return
+
+    button.classList.remove(`click`)
+   
+    Explication()
+    const mark = button.id.split(`_`)[1]
+    updateElements_mark(mark,`remove`)
 }
 
 // -----------------------------------------
 
-// mark and unmark those holded elements depends on the method
-export function markElements(className,metho,exception){
+//  This is necessary to removeEventListener works
+const clean = (e) => {e.target.innerHTML = ""}
+export async function Explication(type){
 
-    const element = exception || document.querySelectorAll(`table`)
-    element.forEach(e=> e.classList[metho](className)) 
+    const local = document.querySelector(`div.explication`)
+    local.removeEventListener('transitionend', clean); 
 
+    let text;
+    if(type) {
+        text = Template_Manage(`[data-type=${type}]`)
+        local.innerHTML = ""
+    }
+ 
+    if(text){
+        local.classList.add(`active`)
+        local.appendChild(text)
+        return
+    }
+
+    local.classList.remove(`active`)
+    local.addEventListener('transitionend', clean);
 }
  
-
-// -----------------------------------------

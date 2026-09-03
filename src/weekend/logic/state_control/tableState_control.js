@@ -4,8 +4,9 @@ const TablesState = [];
 export const TablesState_tools = {
     CreatSlot,
     updateSlot,
-    ChangeDisplay,
+    ChangeDisplay_State,
     DeleteTable,
+    saveOnDB
 }
 
 // --------
@@ -29,11 +30,10 @@ function CreatSlot(id,lines){
 // --------------------------------------
 
 function DeleteTable(table){
-
+ 
     const caption = table.querySelector(`caption`).textContent
     const table_I = TablesState.findIndex((table) => table.id == caption);
     TablesState.splice(table_I,1)
-
 }
 
 // --------------------------------------
@@ -42,17 +42,19 @@ function updateSlot(td,info){
 
     const locator = buildLocator(td)
 
+    // when "focuOut" is triggered by set a tr with display none this prevent a modifier happen on the data base
+    if(locator.id == -1) return
+    
     const id = locator.id
     const Tr = `TR${locator.trI}`
     const key = `td${locator.trkey}`
 
-    TablesState[id][Tr][key] = info
-
+    TablesState[id][Tr][key] = info    
 }
 
 // --------------------------------------
 
-function ChangeDisplay(tr,info){
+function ChangeDisplay_State(tr,info){
 
     const locator = buildLocator(tr)
 
@@ -64,6 +66,7 @@ function ChangeDisplay(tr,info){
 
     TablesState[id][Tr].td1 =""
     TablesState[id][Tr].td2 =""
+
 }
 
 // --------------------------------------
@@ -77,7 +80,7 @@ function buildLocator(td){
     const locator =
     { 
         id : TablesState.findIndex( e => e.id == caption),
-        trkey: td.cellIndex || " ",
+        trkey: td.cellIndex,
         trI : td.parentElement.rowIndex || td.rowIndex
     }
 
@@ -86,6 +89,9 @@ function buildLocator(td){
 
 // --------------------------------------
 
+function saveOnDB(){
+
+}
 
 
 // criar função que leva os dados de TablesState_control para /Data
