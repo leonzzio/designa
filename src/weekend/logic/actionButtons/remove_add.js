@@ -1,4 +1,4 @@
-import { checkTRLimit, thereTable } from "../state_control/generalState.js";
+import { checkTRLimit, stuffsOn_sheet } from "../state_control/generalState.js";
 import {TablesState_tools } from "../state_control/tableState_control.js";
  
 export function removeclicked(clicked){
@@ -11,7 +11,7 @@ export function removeclicked(clicked){
 
         TablesState_tools.DeleteTable(table)
         table.remove() 
-        thereTable(a4)
+        stuffsOn_sheet(a4)
         
         return
     }

@@ -6,6 +6,7 @@ export const TablesState_tools = {
     updateSlot,
     ChangeDisplay_State,
     DeleteTable,
+    TableInfos,
     saveOnDB
 }
 
@@ -86,6 +87,25 @@ function buildLocator(td){
 
     return locator
 }
+
+// --------------------------------------
+
+
+function TableInfos(info){
+
+    const retunArray = []
+    
+    if(info == "id"){
+        for(let key in TablesState){
+            const obj = TablesState[key]
+            retunArray.push(obj.id)
+        }
+    }
+
+    return retunArray
+}
+
+
 
 // --------------------------------------
 

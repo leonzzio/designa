@@ -1,27 +1,13 @@
 import { Template_Manage } from "../utilities.js"
+import { findRef } from "./EnsureOrder.js"
 
 export function addon_sheet(table){
 
-    const sheet = setSheet()
-    sheet.appendChild(table)
-
-    document.getElementById(`papers`).appendChild(sheet)
-    focusONtable(table)
+    const alltables = [...document.querySelectorAll(`table`)]
+    findRef(table,alltables)
+    
 }
-
-// sheetSpace looks for a spreadsheet that can accommodate more than one table.
-// 2 is the default limit when sheet was img
-// 3 when sheet dont have an img
-function setSheet(){
-  
-    const sheets = [...document.querySelectorAll(`div.a4`)]
-    const sheetSpace = sheets?.find(e => {
-        return e.querySelectorAll('table').length == 1
-    }) 
-
-    if(!sheetSpace) return Template_Manage(`div.a4`)
-    return sheetSpace
-}
+ 
 
 // -------------------------------
 

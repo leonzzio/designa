@@ -1,7 +1,6 @@
-import { DeactivateButton } from "../utilities.js";
 
 let currentScale = 1;
-export function scale(value,button){
+export function scale(value){
 
     const main = document.querySelector(`main`)
 
@@ -13,5 +12,5 @@ export function scale(value,button){
     currentScale = newScale
 
     main.style.setProperty("--scale", newScale)
-   
+
 }

@@ -17,9 +17,10 @@ document.querySelector(`aside button`).addEventListener(`click`, ()=>{
 
 // ---------------------------------
 
+// precisa deixar isso mais especifico para evitar processar clicks em locais indesejados
 document.getElementById(`papers`).addEventListener(`click`,(e)=>{
-    const clicked = e.target
-    if(clicked.classList.contains(`removePaper`)) return RemoveSheet(clicked.closest(`div.a4`))
+    const clicked = e.target.closest(`span`)
+    if(clicked.classList.contains(`removeSheet`)) return RemoveSheet(clicked.closest(`div.a4`))
 })
 
 document.getElementById(`papers`).addEventListener('keydown', (e)=> handleKeydown(e.key,e.target) )
@@ -30,8 +31,8 @@ document.getElementById(`papers`).addEventListener('focusout', (e)=> handleKeydo
 document.querySelector(`nav`).addEventListener(`click`, (e)=>{
 
     e.stopPropagation()
-    const clicked = e.target
-    if(clicked.tagName == `NAV`) return DeactivateButton()
+    const clicked = e.target.closest(`div`)
+    if(!clicked) return DeactivateButton()
 
     DeactivateButton()
     clicked.classList.add(`click`)
@@ -42,7 +43,7 @@ document.querySelector(`nav`).addEventListener(`click`, (e)=>{
 // This event assure that one click out of the table will disable the button and the unmark some elements 
 document.addEventListener(`click`, (e)=>{
 
-    const clicked = e.target
+    const clicked = e.target    
     if(!clicked.closest(`table`)) return DeactivateButton()
 
     const action = 

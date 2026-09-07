@@ -29,13 +29,24 @@ nav {
    ========================= */
 
 nav div{
-
-    width: 40px;
-    height: 40px;
-
+ 
     border-radius: 8px;
     outline: 1px solid black;
     cursor: pointer;
+
+    padding: 2px;
+
+    display: flex;
+    justify-content: center;
+
+}
+
+nav div img{
+
+    width: 40px;
+    height: auto;
+    object-fit: cover;
+    display: block;
 
 }
  
@@ -48,13 +59,14 @@ nav div:hover {
 nav div.click {
     
     outline: 2px solid #000;
-    outline-offset: 3px;
+    outline-offset: 2px;
 
-    box-shadow:
+     box-shadow:
         0 0 0 5px rgba(0, 0, 0, 0.15),
-        0 0 15px rgba(0, 0, 0, 0.35);
+        0 0 15px rgba(0, 0, 0, 0.35); 
+ 
+    background-color: rgba(79, 117, 177, 0.795);
 
-    background-color: #e1ffcd;
     cursor: pointer;
     
 }
@@ -129,6 +141,8 @@ nav div.click {
     line-height: 10px;
     font-style: italic;
     font-weight: bold;
+
+    color: #4a6da7;
      
 
 }

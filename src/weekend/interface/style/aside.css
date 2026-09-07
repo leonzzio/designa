@@ -8,6 +8,7 @@ aside {
     padding: 10px;
      
     box-shadow: 0 5px 6px rgba(0, 0, 0, 0.507);
+    background-color: white;
     
 }
 
@@ -69,7 +70,7 @@ aside input[type="radio"] {
     height: 1em;
 
     margin: 0;
-    accent-color: #4a6da7;
+    background-color: #4a6da7;
 }
 
 

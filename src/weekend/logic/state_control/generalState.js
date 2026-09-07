@@ -38,7 +38,14 @@ export function RemoveSheet(Sheet,amount){
 
 }
 
-export function thereTable(Sheet){
+export function stuffsOn_sheet(Sheet){
+
     const tables = Sheet.querySelectorAll(`table`)
-    if(tables.length == 0) RemoveSheet(Sheet,[])
+    if(tables.length == 0) return RemoveSheet(Sheet,[])
+
+    const img = Sheet.querySelector(`img.sheetImg`)
+    return {
+        img,
+        tables
+    }
 }
