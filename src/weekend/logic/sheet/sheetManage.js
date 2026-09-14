@@ -1,15 +1,27 @@
-import { Template_Manage } from "../utilities.js"
 import { findRef } from "./EnsureOrder.js"
 
-export function addon_sheet(table){
+export function addon_sheet(element){
 
     const alltables = [...document.querySelectorAll(`table`)]
-    findRef(table,alltables)
-    
+    const sparks = Findsparks(element)
+    if(!sparks) return
+
+    findRef(sparks,alltables)
 }
  
-
 // -------------------------------
+
+function Findsparks(element){
+ 
+    // case false element will be a sheet 
+    if(element.tagName == "TABLE") return element
+
+    const nextSheet = element?.nextElementSibling
+    if(!nextSheet) return
+    return nextSheet.querySelector(`table`)
+
+}
+
 
 // it is made to avoid create more than one table for month
 export function tableExist(month){
@@ -44,4 +56,3 @@ function focusONtable(table){
 }
 
 // -------------------------------
- 

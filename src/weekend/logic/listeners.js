@@ -18,10 +18,10 @@ document.querySelector(`aside button`).addEventListener(`click`, ()=>{
 // ---------------------------------
 
 // precisa deixar isso mais especifico para evitar processar clicks em locais indesejados
-document.getElementById(`papers`).addEventListener(`click`,(e)=>{
+/* document.getElementById(`papers`).addEventListener(`click`,(e)=>{
     const clicked = e.target.closest(`span`)
     if(clicked.classList.contains(`removeSheet`)) return RemoveSheet(clicked.closest(`div.a4`))
-})
+}) */
 
 document.getElementById(`papers`).addEventListener('keydown', (e)=> handleKeydown(e.key,e.target) )
 document.getElementById(`papers`).addEventListener('focusout', (e)=> handleKeydown(`focusOut`,e.target) )

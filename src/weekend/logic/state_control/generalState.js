@@ -1,7 +1,12 @@
-import { removeclicked } from "../actionButtons/remove_add.js"
+ 
+import { removeclicked } from "../actionButtons/buttonActions.js"
+import { addon_sheet } from "../sheet/sheetManage.js"
 import { TablesState_tools } from "./tableState_control.js"
  
-// Table ----------------------------------
+//------------------------------------
+// Table -----------------------------
+//------------------------------------
+
 export function missingTR(){
 
     const missingTR = []
@@ -28,21 +33,25 @@ export function checkTRLimit(tr,display){
         
 }
 
-// Sheet ------------------------------------
+//------------------------------------
+// Sheet -----------------------------
+//------------------------------------
 
 export function RemoveSheet(Sheet,amount){
 
     const tables = amount || Sheet.querySelectorAll(`table`)
     tables.forEach(table => TablesState_tools.DeleteTable(table))
     Sheet.remove()
-
+ 
 }
 
 export function stuffsOn_sheet(Sheet){
 
+    if(!Sheet) return
+
     const tables = Sheet.querySelectorAll(`table`)
     if(tables.length == 0) return RemoveSheet(Sheet,[])
-
+ 
     const img = Sheet.querySelector(`img.sheetImg`)
     return {
         img,

@@ -27,10 +27,8 @@ function setday_Position(year,month,day){
 }
 
 function Takemonth_Name(year,month){
-
     const data = new Date(year,month,1)
     return data.toLocaleString("pt-BR", { month: "long" }).toUpperCase();
-
 }
 
 function setdate_Strings(positions,month,year){
@@ -39,7 +37,6 @@ function setdate_Strings(positions,month,year){
 
     const datesStrings = []
     positions.forEach(e => {
-       
         const day = e <= 9? `0${e}` : e  
         const month = monthN <= 9? `0${monthN}` : monthN  
         datesStrings.push(`${day}/${month}`)

@@ -1,8 +1,9 @@
+import { addon_sheet } from "../sheet/sheetManage.js";
 import { checkTRLimit, stuffsOn_sheet } from "../state_control/generalState.js";
 import {TablesState_tools } from "../state_control/tableState_control.js";
- 
-export function removeclicked(clicked){
 
+// Function to remove the cliclek line or the table 
+export function removeclicked(clicked){
  
     if(clicked.tagName ==`TH`){
  
@@ -11,8 +12,8 @@ export function removeclicked(clicked){
 
         TablesState_tools.DeleteTable(table)
         table.remove() 
-        stuffsOn_sheet(a4)
-        
+
+        if(stuffsOn_sheet(a4)) addon_sheet(a4)
         return
     }
 
@@ -28,7 +29,7 @@ export function removeclicked(clicked){
 }
  
 // ----------
-
+// Function add one more line on the table while respect the limit
 export function addLine(clicked){
  
     const tr = clicked.closest(`tr`)
@@ -40,8 +41,24 @@ export function addLine(clicked){
  
     trNone.style.display = ``;
     checkTRLimit(tr,`table-row`)
-
+ 
     TablesState_tools.ChangeDisplay_State(trNone,true)
 }
 
- 
+// ----------
+// Change sheet scale
+let currentScale = 1;
+export function scale(value){
+
+    const main = document.querySelector(`main`)
+
+    const op = value == "+"? 1 : -1    
+    const newScale = Math.round((currentScale + (op * 0.1)) * 10) / 10
+
+    // define the max and min value
+    if(newScale > 1.3 || newScale < 0.8) return
+    currentScale = newScale
+
+    main.style.setProperty("--scale", newScale)
+
+}

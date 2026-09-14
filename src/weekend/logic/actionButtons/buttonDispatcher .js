@@ -1,7 +1,6 @@
 import { missingTR } from "../state_control/generalState.js";
 import { Explication, updateElements_mark} from "../utilities.js";
-import { scale } from "./changeScale.js";
-import {addLine, removeclicked } from "./remove_add.js";
+import { addLine, removeclicked, scale } from "./buttonActions.js";
 
 export function dispatcher (path,clicked){
 
