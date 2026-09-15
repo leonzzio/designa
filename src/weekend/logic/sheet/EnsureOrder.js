@@ -70,5 +70,3 @@ function getCPvalue(table){
 
     return months.indexOf(capiton)
 }
-
- 

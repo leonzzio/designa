@@ -1,3 +1,4 @@
+import { stuffsOn_sheet } from "../state_control/generalState.js"
 import { findRef } from "./EnsureOrder.js"
 
 export function addon_sheet(element){
@@ -7,6 +8,7 @@ export function addon_sheet(element){
     if(!sparks) return
 
     findRef(sparks,alltables)
+    focusONtable(sparks)
 }
  
 // -------------------------------
@@ -18,8 +20,12 @@ function Findsparks(element){
 
     const nextSheet = element?.nextElementSibling
     if(!nextSheet) return
-    return nextSheet.querySelector(`table`)
 
+    const spark = nextSheet.querySelector(`table`)
+    nextSheet.querySelector(`table`).remove()
+    stuffsOn_sheet(nextSheet)
+
+    return spark
 }
 
 

@@ -34,9 +34,9 @@ export async function Explication(type){
 
     const local = document.querySelector(`div.explication`)
     local.removeEventListener('transitionend', clean); 
-
+ 
     let text;
-    if(type) {
+    if(type){
         text = Template_Manage(`[data-type=${type}]`)
         local.innerHTML = ""
     }
@@ -50,4 +50,17 @@ export async function Explication(type){
     local.classList.remove(`active`)
     local.addEventListener('transitionend', clean);
 }
+
+// -----------------------------------------
  
+export function AdvanceMonth(month){
+
+    const value = month + 1
+    if(value > 11) return
+ 
+    document.querySelector("select")
+    .value =  value 
+
+}
+
+

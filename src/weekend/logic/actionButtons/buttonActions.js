@@ -23,7 +23,6 @@ export function removeclicked(clicked){
         tr.style.display = `none`
         TablesState_tools.ChangeDisplay_State(clicked,false)
         checkTRLimit(clicked,`none`)
-
         return
     }
 }

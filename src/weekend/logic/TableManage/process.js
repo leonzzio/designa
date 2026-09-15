@@ -1,4 +1,5 @@
 import { addon_sheet, tableExist } from "../sheet/sheetManage.js"
+import { AdvanceMonth } from "../utilities.js"
 import { buildTable } from "./BuildTable.js"
 
 export function processDatas(month,day){
@@ -6,6 +7,8 @@ export function processDatas(month,day){
     const year = new Date().getFullYear()
     const monthName = Takemonth_Name(year,month)
     if(tableExist(monthName)) return
+
+    AdvanceMonth(month)
 
     const daypositions = setday_Position(year,month,day)
     const datestrings = setdate_Strings(daypositions,month,year)

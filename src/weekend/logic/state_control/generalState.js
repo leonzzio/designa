@@ -46,7 +46,7 @@ export function RemoveSheet(Sheet,amount){
 }
 
 export function stuffsOn_sheet(Sheet){
-
+ 
     if(!Sheet) return
 
     const tables = Sheet.querySelectorAll(`table`)
@@ -57,4 +57,10 @@ export function stuffsOn_sheet(Sheet){
         img,
         tables
     }
+}
+
+export function addImg(){
+
+    // precisa ser pelo electron men....
+    
 }
