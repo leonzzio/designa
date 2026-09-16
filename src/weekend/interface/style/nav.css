@@ -24,6 +24,15 @@ nav {
 
 }
 
+nav hr{
+
+    margin: 0%;
+    
+    height: 80%;
+     
+
+}
+
 /* =========================
    BUTTONS
    ========================= */
@@ -75,7 +84,7 @@ nav div.click {
    explication
    ========================= */
 
-.explication {
+.details {
 
     position: fixed;
 
@@ -98,7 +107,37 @@ nav div.click {
  
 }
 
-.explication.active {
+/* --- */
+
+ 
+div[data-type="download"] > div {
+     
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+
+    padding: 1px;
+}
+
+div[data-type="download"] > div:hover {
+    
+    transform: translateY(-2px);
+    box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.432);
+
+}
+
+div[data-type="download"] > div:active {
+    transform: translateY(2px);
+}
+
+div[data-type="download"] > hr {
+    width: 80%;
+}
+
+
+/* --- */
+
+.details.active {
 
     transform: translate(0, 50px);
     padding: 10px;
@@ -107,7 +146,7 @@ nav div.click {
 }
  
  
-.explication > p {
+.details > div {
 
     margin: 0;
     padding: 4px;
@@ -125,7 +164,7 @@ nav div.click {
     overflow: hidden;
 }
 
-.explication > p .main-text {
+.details > div .main-text {
     
     font-size: 15px;
     line-height: 14px;
@@ -133,7 +172,7 @@ nav div.click {
 
 }
 
-.explication > p .tip {
+.details > div .tip {
     
     margin-top: 1px;
 

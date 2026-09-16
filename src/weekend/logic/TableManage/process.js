@@ -6,9 +6,9 @@ export function processDatas(month,day){
 
     const year = new Date().getFullYear()
     const monthName = Takemonth_Name(year,month)
-    if(tableExist(monthName)) return
-
+    
     AdvanceMonth(month)
+    if(tableExist(monthName)) return
 
     const daypositions = setday_Position(year,month,day)
     const datestrings = setdate_Strings(daypositions,month,year)

@@ -21,7 +21,7 @@ export function DeactivateButton(refer){
 
     button.classList.remove(`click`)
    
-    Explication()
+    details()
     const mark = button.id.split(`_`)[1]
     updateElements_mark(mark,`remove`)
 }
@@ -30,25 +30,23 @@ export function DeactivateButton(refer){
 
 //  This is necessary to removeEventListener works
 const clean = (e) => {e.target.innerHTML = ""}
-export async function Explication(type){
+export async function details(type){
 
-    const local = document.querySelector(`div.explication`)
-    local.removeEventListener('transitionend', clean); 
- 
-    let text;
-    if(type){
-        text = Template_Manage(`[data-type=${type}]`)
-        local.innerHTML = ""
-    }
- 
-    if(text){
-        local.classList.add(`active`)
-        local.appendChild(text)
+    const local = document.querySelector(`div.details`)
+    local.removeEventListener('transitionend', clean);
+    
+    if(!type){
+        local.classList.remove(`active`)
+        local.addEventListener('transitionend', clean);
         return
     }
+ 
+    const text = Template_Manage(`[data-type=${type}]`)
+    local.innerHTML = ""
 
-    local.classList.remove(`active`)
-    local.addEventListener('transitionend', clean);
+    local.classList.add(`active`)
+    local.appendChild(text)
+   
 }
 
 // -----------------------------------------

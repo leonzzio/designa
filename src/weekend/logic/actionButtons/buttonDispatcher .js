@@ -1,5 +1,5 @@
 import { missingTR } from "../state_control/generalState.js";
-import { Explication, updateElements_mark} from "../utilities.js";
+import { details, updateElements_mark} from "../utilities.js";
 import { addLine, removeclicked, scale } from "./buttonActions.js";
 
 export function dispatcher (path,clicked){
@@ -10,12 +10,12 @@ export function dispatcher (path,clicked){
 
         case "Table_remove": 
             updateElements_mark(`remove`,`add`)
-            Explication(`remove`)
+            details(`remove`)
         break;
 
         case "Table_addLine":
             updateElements_mark(`addLine`,`add`,missingTR())
-            Explication(`addLine`)
+            details(`addLine`)
         break;        
 
         case "remove":
@@ -25,6 +25,12 @@ export function dispatcher (path,clicked){
         case "addLine":
             addLine(clicked)
         break;
+
+        // ---------------------------
+
+        case "download":
+            details(`download`)
+        break
 
         // ---------------------------
 
