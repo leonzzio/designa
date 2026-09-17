@@ -1,5 +1,5 @@
-import { contextBridge,ipcRenderer } from "electron";
-
+const { contextBridge, ipcRenderer } = require("electron");
+ 
 // ipc for change the window
 contextBridge.exposeInMainWorld(`adress`,{
 
@@ -10,22 +10,25 @@ contextBridge.exposeInMainWorld(`adress`,{
 })
 
 // Ipc to save state from weekend and midweek
-contextBridge.exposeInMainWorld(`save`,{
+contextBridge.exposeInMainWorld(`Save`,{
 
     weekend:(state) =>{
-        ipcRenderer.send(`save`,`weekendState`,state)
+        ipcRenderer.send(`save`, {local:"weekendState", data:state})
     },
 
     midweek:(state) =>{
-        ipcRenderer.send(`save`,`midweekState`,state)
+        ipcRenderer.send(`save`, {local:"midweekState", data:state})
     },
+
 
 })
 
-contextBridge.executeInMainWorld(`fetch`,{
+// ----------------------------
 
+contextBridge.exposeInMainWorld(`search`,{
+
+    // weekend
     theme:(index)=>{
-        ipcRenderer.invoke(`fetch`,index)
+        return ipcRenderer.invoke(`search`,{look:"theme", data:index})
     }
-    
 })

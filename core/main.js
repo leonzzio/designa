@@ -1,34 +1,32 @@
 import { app, BrowserWindow, ipcMain } from 'electron';
-import path from 'path';
+import path from 'path'
+import { dbManage } from '../DB/DB_manage.js';
 
+let win;
 function createWindow(){
 
-    const win = new BrowserWindow({
+    win = new BrowserWindow({
     width: 800,
     height: 600,
     webPreferences:{
         nodeIntegration: false,
         contextIsolation: true,
-        preload: path.join(import.meta.dirname,'./preload.js'),
+        preload: path.join(import.meta.dirname,'preload.js')
     }
     }); 
 
     win.loadFile('src/menu/interface/menu.html');
 }
 
-ipcMain.handle(`fetch`, async (value,local)=>{
 
-    // analise bem quais variaveis esse canal recebe
-    // ele deve ser felxivel para direcionar fluxo de informação 
-    // tanto para /Db, /scraping e /Logs 
-
+// Used to change adress
+ipcMain.on(`adress`, async (event,local)=>{
+    win.loadFile(`src/weekend/interface/${local}.html`)
 })
 
-
+ipcMain.handle(`search`, (event,request)=>{
+    return dbManage(request.look,request.data)
+})
 
 app.whenReady().then(createWindow);  
-
-// Talvez o ideal seja ter um arquivo dedicado a handles
-// mas aparentemente vai ser necessario registrar os handle na inicialização
-// pesquisa o que isso significa, pq precisa, e como fazer.
  

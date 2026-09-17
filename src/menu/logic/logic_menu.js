@@ -1,6 +1,5 @@
 
-document.getElementById(`options`).addEventListener(`click`, (e)=>{
-
-    const id = e.target.id
-    
+document.getElementById(`options`).addEventListener(`click`, async (e)=>{
+    await window.adress.switch(e.target.id)
 })
+

@@ -51,6 +51,7 @@ function updateSlot(td,info){
     const key = `td${locator.trkey}`
 
     TablesState[id][Tr][key] = info    
+
 }
 
 // --------------------------------------
