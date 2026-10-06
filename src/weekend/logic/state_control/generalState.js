@@ -1,7 +1,7 @@
  
 import { removeclicked } from "../actionButtons/buttonActions.js"
 import { addon_sheet } from "../sheet/sheetManage.js"
-import { TablesState_tools } from "./tableState_control.js"
+import { TablesState_tools } from "../TableManage/tableState_control.js"
  
 //------------------------------------
 // Table -----------------------------

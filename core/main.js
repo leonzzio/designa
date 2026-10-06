@@ -18,15 +18,20 @@ function createWindow(){
     win.loadFile('src/menu/interface/menu.html');
 }
 
-
 // Used to change adress
 ipcMain.on(`adress`, async (event,local)=>{
     win.loadFile(`src/weekend/interface/${local}.html`)
 })
 
-ipcMain.handle(`search`, (event,request)=>{
-    return dbManage(request.look,request.data)
+ipcMain.handle(`search`, (event,request,read)=>{
+    return dbManage(request.look,request.data,read)
 })
+
+ipcMain.on(`SaveState`, (event,state)=>{
+    return dbManage(state.local,state.data)
+})
+
+
 
 app.whenReady().then(createWindow);  
  

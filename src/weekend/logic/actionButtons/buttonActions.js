@@ -1,6 +1,6 @@
 import { addon_sheet } from "../sheet/sheetManage.js";
 import { checkTRLimit, stuffsOn_sheet } from "../state_control/generalState.js";
-import {TablesState_tools } from "../state_control/tableState_control.js";
+import {TablesState_tools } from "../TableManage/tableState_control.js";
 
 // Function to remove the cliclek line or the table 
 export function removeclicked(clicked){

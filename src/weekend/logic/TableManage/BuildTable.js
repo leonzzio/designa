@@ -1,4 +1,4 @@
-import { TablesState_tools } from "../state_control/tableState_control.js"
+import { TablesState_tools } from "./tableState_control.js"
 import { Template_Manage } from "../utilities.js"
 
 export function buildTable(monthName,dates){

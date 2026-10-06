@@ -10,18 +10,19 @@ contextBridge.exposeInMainWorld(`adress`,{
 })
 
 // Ipc to save state from weekend and midweek
-contextBridge.exposeInMainWorld(`Save`,{
+contextBridge.exposeInMainWorld(`SaveState`,{
 
     weekend:(state) =>{
-        ipcRenderer.send(`save`, {local:"weekendState", data:state})
+        ipcRenderer.send(`SaveState`, {local:"weekendState", data:state})
     },
 
     midweek:(state) =>{
-        ipcRenderer.send(`save`, {local:"midweekState", data:state})
+        ipcRenderer.send(`SaveState`, {local:"midweekState", data:state})
     },
 
-
 })
+
+// faça esse dois apontarem para o mesmo lugar
 
 // ----------------------------
 
@@ -30,5 +31,10 @@ contextBridge.exposeInMainWorld(`search`,{
     // weekend
     theme:(index)=>{
         return ipcRenderer.invoke(`search`,{look:"theme", data:index})
+    },
+
+    weekendState:()=>{
+        return ipcRenderer.invoke(`search`,{look:"weekendState", data:0},true)
     }
+
 })

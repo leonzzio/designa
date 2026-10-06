@@ -20,6 +20,18 @@ aside h2 {
 
 }
 
+
+
+#returnMenu{
+   
+    width: auto;
+    height: auto;
+    font-size: xx-large;
+    cursor: pointer;
+    outline: 1px solid black;
+
+}
+
 /* =========================
    GROUPS
    ========================= */

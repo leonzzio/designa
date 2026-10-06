@@ -6,12 +6,16 @@ export const TablesState_tools = {
     updateSlot,
     ChangeDisplay_State,
     DeleteTable,
-    TableInfos,
-    saveOnDB
+    StateInfos,
+    saveOnDB,
+    loadState_DB
 }
 
 // --------
 function CreatSlot(id,lines){
+
+    console.log(`creatSlot:`);
+    console.log(TablesState);
 
     const tableSLot = {
         id,
@@ -40,7 +44,8 @@ function DeleteTable(table){
 // --------------------------------------
 
 function updateSlot(td,info){
-
+ 
+    if(info.trim() == "") return 
     const locator = buildLocator(td)
 
     // when "focuOut" is triggered by set a tr with display none this prevent a modifier happen on the data base
@@ -50,7 +55,7 @@ function updateSlot(td,info){
     const Tr = `TR${locator.trI}`
     const key = `td${locator.trkey}`
 
-    TablesState[id][Tr][key] = info    
+    TablesState[id][Tr][key] = info.trim()  
 
 }
 
@@ -63,11 +68,15 @@ function ChangeDisplay_State(tr,info){
     const id = locator.id
     const Tr = `TR${locator.trI}`
 
-    TablesState[id][Tr].display = info
+    console.log(TablesState);
+    console.log(locator);
+
+    TablesState[id][Tr].display = info;
     if(info) return
 
     TablesState[id][Tr].td1 =""
     TablesState[id][Tr].td2 =""
+
 
 }
 
@@ -92,27 +101,42 @@ function buildLocator(td){
 // --------------------------------------
 
 
-function TableInfos(info){
+function StateInfos(info){
 
     const retunArray = []
     
     if(info == "id"){
+        
         for(let key in TablesState){
             const obj = TablesState[key]
             retunArray.push(obj.id)
         }
+        return retunArray
     }
 
-    return retunArray
+    return TablesState
 }
-
-
 
 // --------------------------------------
 
 function saveOnDB(){
+    window.SaveState.weekend(TablesState)   
+}
+
+async function loadState_DB(){
+
+    const state = await window.search.weekendState()
+    const parseState = JSON.parse(state)
+    if(parseState.length == 0) return
+
+    console.log(state);
+ 
+
+    TablesState.push(...parseState)
+    return TablesState
 
 }
 
-
-// criar função que leva os dados de TablesState_control para /Data
+// esse State ta maluco, antes de passar para injection concerte isso
+// a integridade dos dados não ta sendo garantida, e ta tendo uma duplicação de dados
+// se for necessario refaça a logica de algumas funções

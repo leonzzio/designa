@@ -1,4 +1,4 @@
-import { TablesState_tools } from "../state_control/tableState_control.js";
+import { TablesState_tools } from "./tableState_control.js";
 import { details } from "../utilities.js";
 
 export async function FindTheme(locator,spot){

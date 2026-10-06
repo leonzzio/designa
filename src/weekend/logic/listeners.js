@@ -3,8 +3,18 @@ import { processDatas } from "./TableManage/process.js"
 import { RemoveSheet } from "./state_control/generalState.js"
 import { DeactivateButton} from "./utilities.js"
 import { handleKeydown } from "./TableManage/manage_keydown.js"
+import { injectTablesState } from "./state_control/injectState.js"
+import { TablesState_tools } from "./TableManage/tableState_control.js"
 // -------------------------
- 
+
+document.addEventListener('DOMContentLoaded', () => {
+    injectTablesState()
+});
+
+// beforeunload
+
+// -------------------------
+
 // Listener to take user input
 document.querySelector(`aside button`).addEventListener(`click`, ()=>{
 
@@ -14,6 +24,13 @@ document.querySelector(`aside button`).addEventListener(`click`, ()=>{
      
     processDatas(month,day)
 })
+
+// ---------------------------------
+
+document.querySelector(`div#returnMenu`).addEventListener(`click`, ()=>{
+    TablesState_tools.saveOnDB()
+})
+ 
 
 // ---------------------------------
 
