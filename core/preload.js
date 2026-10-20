@@ -20,6 +20,10 @@ contextBridge.exposeInMainWorld(`SaveState`,{
         ipcRenderer.send(`SaveState`, {local:"midweekState", data:state})
     },
 
+    arrayImg:(images) =>{
+        ipcRenderer.send(`SaveState`, {local:"arrayImg", data:images})
+    },
+
 })
 
 // faça esse dois apontarem para o mesmo lugar
@@ -35,6 +39,14 @@ contextBridge.exposeInMainWorld(`search`,{
 
     weekendState:()=>{
         return ipcRenderer.invoke(`search`,{look:"weekendState", data:0},true)
-    }
+    },
 
+    arrayImg:()=>{
+        return ipcRenderer.invoke(`search`,{look:"arrayImg", data:0},true)
+    }
+})
+
+// ----------------------------
+contextBridge.exposeInMainWorld(`img`,{
+    addimg:()=> ipcRenderer.invoke(`img:add`)
 })

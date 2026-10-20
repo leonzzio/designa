@@ -1,35 +1,93 @@
 import { addon_sheet } from "../sheet/sheetManage.js";
 import { buildTable } from "../TableManage/BuildTable.js";
 import { TablesState_tools } from "../TableManage/tableState_control.js";
-/* 
+import { Template_Manage } from "../utilities.js";
+
 export async function injectTablesState(){
 
-    const state = await TablesState_tools.loadState_DB()
+    const { state, Img } = await TablesState_tools.loadState_DB()
     if(!state) return
 
+    injectImgState(Img)
+
     state.forEach((e,i) => {
-        const {id,...lines} = e
-        
-       
+
+        const { id, day, ...lines } = e
+
+        if (Object.hasOwn(e, "day")){
+            selectDay(day)
+            return
+        }
+
         const dates = []
         for(let line in lines){
-            dates.push(lines[line].td0)  
+            dates.push(lines[line].td0)
         }
 
         const table = buildTable(id,dates)
         tuneDisplay(table,lines,Object.keys(lines))
         addInfos(table, lines)
-        addon_sheet(table) 
-    
-    }); 
+        addon_sheet(table)
+    });
 
+}
+
+function injectImgState(Img){
+
+    const papers = document.querySelector(`section#papers`)
+    const imageReferences = Img.map((imageData,position) =>{
+        const imageReference = typeof imageData === `string`
+            ? { img: imageData, index: position }
+            : imageData
+
+        if(
+            !imageReference
+            || typeof imageReference.img !== `string`
+            || imageReference.img.trim() === ``
+            || !Number.isInteger(imageReference.index)
+            || imageReference.index < 0
+        ){
+            throw new TypeError(`Saved image must include a non-empty source and a non-negative sheet index`)
+        }
+
+        return imageReference
+    })
+
+    for(const imageReference of imageReferences){
+        while(papers.children.length <= imageReference.index){
+            papers.appendChild(Template_Manage(`div.a4`))
+        }
+
+        const sheet = papers.children[imageReference.index]
+        if(!sheet.matches(`div.a4`)){
+            throw new TypeError(`Saved image index does not point to a sheet`)
+        }
+
+        const image = sheet.querySelector(`div.sheetImg`)
+            || Template_Manage(`div.sheetImg`)
+        image.querySelector(`img`).src = imageReference.img
+
+        if(!image.isConnected) sheet.prepend(image)
+
+        const imageIcon = sheet.querySelector(`div.sheet_actions span.img img`)
+        if(imageIcon) imageIcon.setAttribute(`src`, `../../../icons/dark/imgRemove.png`)
+    }
+}
+
+function selectDay(day){
+
+    const fieldset = document.querySelector(`fieldset`)
+    const label = [...fieldset.querySelectorAll(`label`)].find(label => label.textContent.trim() === day)
+    const input = label?.querySelector(`input`)
+
+    if (input) input.click()
 }
 
 function tuneDisplay(table,lines,ctr){
 
     for(let e = 0; e < ctr.length; e++){
-       
-        if(lines[ctr[e]].display) continue; 
+
+        if(lines[ctr[e]].display) continue;
         const tr = table.querySelectorAll(`tr`)[e + 1]
         tr.style.display = `none`
 
@@ -37,7 +95,7 @@ function tuneDisplay(table,lines,ctr){
 }
 
 function addInfos(table,lines){
- 
+
     const tr = [...table.querySelectorAll(`tbody tr`)].filter( e => e.style.display != "none")
     const lineInfo = Object.keys(lines)
 
@@ -45,23 +103,10 @@ function addInfos(table,lines){
 
         const td = [...e.querySelectorAll(`td`)]
         const local = lines[lineInfo[i]]
-        
+
         if(local.display){
             td[1].innerText = local.td1
             td[2].innerText = local.td2
-        }    
-    })    
+        }
+    })
 }
- */
-//  Problemas
-// 1 - parece que addInfos não ta funcionando muito bem
-// 2 - por algum motivo o state que é salvo no weekendState ta sendo distorcido
-// as vezes as linhas recebem display true apesar ded na verdade estarem com display none
-// 3 - Preciso Salvar mais frenquentemente no state para evitar perca de informação quando por exemplo
-// faça crt+R
-// 4 - Quando eu buscar o state do DB preciso injetar ele no TablesState
-// ================
-
-// depois para o state está completo vai ser necessario
-        // carregar os valores que o user escolheu para dia da reunião
-        // carregar img que user colocou na folha caso tenha algum

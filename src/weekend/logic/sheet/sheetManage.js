@@ -1,5 +1,7 @@
 import { stuffsOn_sheet } from "../state_control/generalState.js"
 import { findRef } from "./EnsureOrder.js"
+import { Template_Manage } from "../utilities.js"
+import { TablesState_tools } from "../TableManage/tableState_control.js";
 
 export function addon_sheet(element){
 
@@ -59,6 +61,38 @@ function focusONtable(table){
     }, 300);
 
     return true
+}
+
+// -------------------------------
+
+export async function addImg(clicked){
+
+    const sheet = clicked.closest(`div.a4`)
+    const existingImage = sheet.querySelector(`div.sheetImg`)
+    const imageIcon = clicked.querySelector(`img`)
+    const table = sheet.querySelector(`table`)
+
+    if(imageIcon.getAttribute(`src`).endsWith(`/imgRemove.png`)){
+        existingImage?.querySelector(`img`).setAttribute(`src`, ``)
+        existingImage?.remove()
+        imageIcon.setAttribute(`src`, `../../../icons/dark/addImg.png`)
+        if(!stuffsOn_sheet(sheet)) return
+        addon_sheet(table)
+        TablesState_tools.saveOnDB()
+        return
+    }
+
+    const selectedImage = await window.img.addimg()
+    if(!selectedImage) return
+
+    const image = existingImage || Template_Manage(`div.sheetImg`)
+    image.querySelector(`img`).src = selectedImage
+
+    if(!existingImage) sheet.prepend(image)
+
+    imageIcon.setAttribute(`src`, `../../../icons/dark/imgRemove.png`)
+    addon_sheet(table)
+    TablesState_tools.saveOnDB()
 }
 
 // -------------------------------

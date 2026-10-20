@@ -1,4 +1,5 @@
-import { app, BrowserWindow, ipcMain } from 'electron';
+import { app, BrowserWindow, ipcMain, dialog } from 'electron';
+import { pathToFileURL } from 'node:url';
 import path from 'path'
 import { dbManage } from '../DB/DB_manage.js';
 
@@ -32,6 +33,20 @@ ipcMain.on(`SaveState`, (event,state)=>{
 })
 
 
+ipcMain.handle(`img:add`, async () => {
 
-app.whenReady().then(createWindow);  
- 
+    const result = await dialog.showOpenDialog(win, {
+        title: `Selecionar imagem`,
+        properties: [`openFile`],
+        filters: [{
+            name: `Imagens`,
+            extensions: [`png`, `jpg`, `jpeg`, `gif`, `webp`, `bmp`, `avif`]
+        }]
+    })
+
+    if (result.canceled || result.filePaths.length === 0) return null
+    return pathToFileURL(result.filePaths[0]).href
+})
+
+app.whenReady().then(createWindow);
+

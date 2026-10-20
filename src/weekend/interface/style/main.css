@@ -89,6 +89,30 @@ main {
   transform: scale(0.9) translateY(2px);
 }
 
+
+/* ==================================================
+   IMG
+   ================================================== */
+
+.sheetImg {
+
+    width: 65%;
+    aspect-ratio: 16 / 9;
+    margin: 0 auto;
+    overflow: hidden;
+
+    margin-bottom: 20px;
+}
+
+.sheetImg img {
+
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+
+}
+
 /* ==================================================
    TABLE
    ================================================== */

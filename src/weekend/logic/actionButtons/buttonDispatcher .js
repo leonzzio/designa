@@ -28,6 +28,14 @@ export function dispatcher (path,clicked){
 
         // ---------------------------
 
+        case "pdf-option":
+            console.log(` ok`)
+        break
+
+        case "img-option":
+            console.log(` ok`)
+        break
+
         case "download":
             details(`download`)
         break

@@ -38,11 +38,10 @@ export function checkTRLimit(tr,display){
 //------------------------------------
 
 export function RemoveSheet(Sheet,amount){
-
     const tables = amount || Sheet.querySelectorAll(`table`)
     tables.forEach(table => TablesState_tools.DeleteTable(table))
     Sheet.remove()
- 
+    TablesState_tools.saveOnDB()
 }
 
 export function stuffsOn_sheet(Sheet){
@@ -50,9 +49,8 @@ export function stuffsOn_sheet(Sheet){
     if(!Sheet) return
 
     const tables = Sheet.querySelectorAll(`table`)
-    if(tables.length == 0) return RemoveSheet(Sheet,[])
- 
-    const img = Sheet.querySelector(`img.sheetImg`)
+    const img = Sheet.querySelector(`div.sheetImg`)
+    if(tables.length == 0 && !img) return RemoveSheet(Sheet,[])
     return {
         img,
         tables
