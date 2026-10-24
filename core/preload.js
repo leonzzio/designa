@@ -47,6 +47,11 @@ contextBridge.exposeInMainWorld(`search`,{
 })
 
 // ----------------------------
+contextBridge.exposeInMainWorld(`download`,{
+    pdf:(valueString)=> ipcRenderer.invoke(`download`, valueString),
+    images:()=> ipcRenderer.invoke(`download:images`)
+})
+
 contextBridge.exposeInMainWorld(`img`,{
     addimg:()=> ipcRenderer.invoke(`img:add`)
 })

@@ -165,10 +165,4 @@ async function loadState_DB(){
     return {state, Img}
 }
 
-// Problema
-
-// aparentemente o sistema para adicionar imagem na folha certa ta funcionando, mas como o sistema adiciona primeiro a imagem
-//  e so depois as folhas então a folha é apagada pq pela regra quando não a table a folha é apagada, mude a regra, ele deve verificar se
-// há imagem ou table na folha, se não houver nenhum deve apagar a folha
-
-// acho que isso funciona
+ 

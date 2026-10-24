@@ -1,6 +1,6 @@
 import { missingTR } from "../state_control/generalState.js";
 import { details, updateElements_mark} from "../utilities.js";
-import { addLine, removeclicked, scale } from "./buttonActions.js";
+import { addLine, exportDocument, removeclicked, scale } from "./buttonActions.js";
 
 export function dispatcher (path,clicked){
 
@@ -29,11 +29,11 @@ export function dispatcher (path,clicked){
         // ---------------------------
 
         case "pdf-option":
-            console.log(` ok`)
+            exportDocument(`pdf`)
         break
 
         case "img-option":
-            console.log(` ok`)
+            exportDocument(`img`)
         break
 
         case "download":
@@ -54,3 +54,11 @@ export function dispatcher (path,clicked){
 
 
 
+// aparentemente o sistema para exporta como pdf e img fuincionam
+// so que ainda falta testar com imgs nas folhas, no caso do pdf
+// e para salvar como imagem é melhor eu tentar salvar varias imagens uma de cada folha
+// descubra se o electron da essa opção ou se tem alguma forma de fazer isso
+
+// peça tambem para que ele adicione pdf ou img na descrição dependendo da natureza do arquivo
+//  e adicionar quais meses são abrangidos tipo - designações pdf janeiro-março
+// e coisas assim

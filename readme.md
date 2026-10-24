@@ -8,6 +8,6 @@
 - banco de dados global
 
 # Fim de semana
+ 
+ # falta concerta layout
 
-- terminar feature das imagens nas folhas
-- feature para gerar pdf e imagem das designações

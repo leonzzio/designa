@@ -1,0 +1,123 @@
+@charset "utf-8";
+
+@page {
+    size: A4 portrait;
+    margin: 0;
+}
+
+@media print {
+    html,
+    body {
+        display: block !important;
+        width: 210mm !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        background: white !important;
+    }
+
+    body > *:not(main),
+    main > *:not(#papers),
+    .sheet_actions,
+    .a4:not(:has(table)):not(:has(.sheetImg)) {
+        display: none !important;
+    }
+
+    main {
+        display: block !important;
+        position: static !important;
+        width: 210mm !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        background: white !important;
+    }
+
+    #papers {
+        display: block !important;
+        width: 210mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        zoom: 1 !important;
+    }
+
+    .a4:has(table),
+    .a4:has(.sheetImg) {
+        display: block !important;
+        position: relative !important;
+        box-sizing: border-box !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        margin: 0 !important;
+        padding: 10mm !important;
+        overflow: hidden !important;
+        zoom: 1 !important;
+        transform: none !important;
+        box-shadow: none !important;
+        outline: none !important;
+        break-after: page;
+        page-break-after: always;
+    }
+
+    .sheetImg,
+    table {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+    .sheetImg {
+        width: 75% !important;
+        aspect-ratio: 16 / 9 !important;
+        margin: 0 auto 28px !important;
+    }
+
+    .sheetImg img {
+        max-width: 100% !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    table {
+        box-shadow: none !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+    #papers table {
+        margin-bottom: 32px !important;
+    }
+
+    #papers table th {
+        padding: 11px 12px !important;
+        font-size: 15px !important;
+        line-height: 1.4 !important;
+    }
+
+    #papers table td {
+        padding: 10px 12px !important;
+        font-size: 14px !important;
+        line-height: 1.45 !important;
+    }
+    table th {
+        background-color: transparent !important;
+        color: #000 !important;
+    }
+
+    table caption::after {
+        content: none !important;
+        display: none !important;
+    }
+
+    table caption::before {
+        content: "" !important;
+        display: inline-block !important;
+        flex: 0 0 24px !important;
+        width: 24px !important;
+        height: 24px !important;
+        background: transparent url("../../../../icons/dark/calendar.png") center / contain no-repeat !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+}

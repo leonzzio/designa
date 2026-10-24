@@ -38,7 +38,7 @@ export function addLine(clicked){
     const table = tr?.closest(`table`)
     if(!table) return
 
-    const trNone = table.querySelector('tr[style*="display: none"]')
+    const trNone = [...table.querySelectorAll(`tbody tr`)].find(row => getComputedStyle(row).display === `none`)
     if(!trNone) return
 
     trNone.style.display = ``;
@@ -48,6 +48,25 @@ export function addLine(clicked){
 }
 
 // ----------
+export async function exportDocument(format = `pdf`) {
+    try {
+        if (format === `img`) return await window.download.images()
+
+        const tables = document.querySelectorAll(`#papers > .a4 table`)
+        const firstCaption = tables[0]?.querySelector(`caption`)?.textContent.trim()
+        const lastCaption = tables[tables.length - 1]?.querySelector(`caption`)?.textContent.trim()
+        const valueString = !firstCaption || !lastCaption
+            ? `Designações`
+            : tables.length === 1
+                ? `Designação de ${firstCaption}`
+                : `Designações de ${firstCaption} - ${lastCaption}`
+
+        return await window.download.pdf(valueString)
+    } catch (error) {
+        console.error(`Failed to export document as ${format}`, error)
+        window.alert(`Não foi possível exportar o documento como ${format.toUpperCase()}. Consulte o console para detalhes.`)
+    }
+}
 // Change sheet scale
 let currentScale = 1;
 export function scale(value){

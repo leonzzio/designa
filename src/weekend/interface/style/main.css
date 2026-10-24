@@ -18,6 +18,83 @@ main {
    PAPPER
    ========================= */
 
+body.export-image {
+    display: block;
+    width: 210mm;
+    height: 297mm;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: white;
+}
+
+body.export-image aside,
+body.export-image .sheet_actions {
+    display: none !important;
+}
+
+body.export-image main {
+    display: block;
+    position: static;
+    width: 210mm;
+    height: 297mm;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: white;
+}
+
+
+body.export-image #papers table caption::after {
+    content: none;
+    display: none;
+}
+
+body.export-image #papers {
+    display: block;
+    width: 210mm;
+    height: 297mm;
+    margin: 0;
+    padding: 0;
+    zoom: 1;
+}
+
+body.export-image .a4 {
+    display: none;
+    position: relative;
+    box-sizing: border-box;
+    width: 210mm;
+    height: 297mm;
+    margin: 0;
+    padding: 10mm;
+    overflow: hidden;
+    zoom: 1;
+    transform: none;
+    background: white;
+    box-shadow: none;
+    outline: none;
+}
+
+body.export-image .a4.capture-target {
+    display: block;
+}
+
+body.export-image .sheetImg img {
+    max-width: 100% !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+}
+
+body.export-image table {
+    box-shadow: none;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+}
+body.export-image #papers table th {
+    background-color: transparent !important;
+    color: #000 !important;
+}
+
 #papers{
 
     display: block;
@@ -95,13 +172,10 @@ main {
    ================================================== */
 
 .sheetImg {
-
-    width: 65%;
+    width: 75%;
     aspect-ratio: 16 / 9;
-    margin: 0 auto;
+    margin: 0 auto 28px;
     overflow: hidden;
-
-    margin-bottom: 20px;
 }
 
 .sheetImg img {
@@ -246,12 +320,12 @@ table.remove {
 
 table.remove:has(th:hover) th,
 table.remove:has(th:hover) td {
-    background-color: #ffcccc;
+    background-color: #e57373;
 }
 
 table.remove th:hover,
 table.remove tr:hover td {
-    background-color: #ffcccc;
+    background-color: #e57373;
 }   
  
 /* ADD */
@@ -263,8 +337,481 @@ table.addLine {
 
 table.addLine:hover th,
 table.addLine:hover td {
-    background-color: #ccffcc;
+    background-color: #81c784;
 }
 
  
-/* cor para indicar erro ou que algo vai ser apagado = #ffcccc; */
+/* cor para indicar erro ou que algo vai ser apagado = #e57373; */
+main {
+    min-width: 0;
+    background-color: #f3f6fa;
+}
+
+#papers {
+    box-sizing: border-box;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+    min-width: 0;
+    padding: 88px 16px 32px;
+}
+
+#papers .a4 {
+    box-sizing: border-box;
+    width: min(210mm, 100%);
+    max-width: 100%;
+    min-height: 297mm;
+    height: auto;
+    margin: 0;
+    padding: clamp(16px, 4vw, 10mm);
+    overflow: hidden;
+    border: 1px solid #dce4ef;
+    border-radius: 5px;
+    outline: none;
+    background-color: #ffffff;
+    box-shadow: 0 8px 28px rgba(23, 43, 77, 0.12);
+}
+
+#papers .sheet_actions {
+    top: 12px;
+    right: 12px;
+    z-index: 1;
+    gap: 6px;
+}
+
+#papers .sheet_actions > span {
+    box-sizing: border-box;
+    min-width: 40px;
+    min-height: 40px;
+    align-items: center;
+    border: 1px solid #dce4ef;
+    border-radius: 8px;
+    background-color: #ffffff;
+    transition: background-color 160ms ease, transform 160ms ease;
+}
+
+#papers .sheet_actions > span:hover {
+    background-color: #e8efff;
+}
+
+#papers .sheet_actions span > img {
+    width: 24px;
+    height: 24px;
+}
+
+#papers table {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto 32px;
+    border: 1px solid #dce4ef;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 0;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(23, 43, 77, 0.06);
+    color: #172b4d;
+}
+
+#papers table,
+#papers table * {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+#papers table td[contenteditable="true"] {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+#papers table th:nth-child(1),
+#papers table td:nth-child(1) {
+    width: 16%;
+    text-align: center;
+}
+
+#papers table th:nth-child(2),
+#papers table td:nth-child(2) {
+    width: 63%;
+    text-align: center;
+}
+
+#papers table th:nth-child(3),
+#papers table td:nth-child(3) {
+    width: 21%;
+    text-align: center;
+}
+
+#papers table caption {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin: 0 0 16px;
+    color: #172b4d;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+#papers table caption::before {
+    content: '';
+    box-sizing: border-box;
+    display: inline-block;
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    border-radius: 0;
+    background: transparent url("../../../../icons/dark/calendar.png") center / contain no-repeat;
+}
+body.export-image #papers table caption::before {
+    content: "";
+    display: inline-block;
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    background: transparent url("../../../../icons/dark/calendar.png") center / contain no-repeat;
+}
+
+#papers table caption::after {
+    content: "";
+    flex: 1 1 auto;
+    min-width: 12px;
+    height: 1px;
+    background-color: #dce4ef;
+}
+
+#papers table th {
+    border: 0;
+    border-right: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 11px 12px;
+    background-color: #4a6da7;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.4;
+    vertical-align: middle;
+}
+
+#papers table th:first-child {
+    border-radius: 0;
+}
+
+#papers table th:last-child {
+    border-radius: 0;
+    border-right: 0;
+}
+
+#papers table td {
+    height: auto;
+    min-height: 36px;
+    border: 0;
+    border-right: 1px solid #dce4ef;
+    border-bottom: 1px solid #dce4ef;
+    padding: 10px 12px;
+    background-color: #ffffff;
+    color: #172b4d;
+    font-size: 14px;
+    line-height: 1.45;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+#papers table td:last-child {
+    border-right: 0;
+}
+
+#papers table tbody tr:nth-child(even) td {
+    background-color: #f5f8fc;
+}
+
+#papers table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+#papers table.remove:has(th:hover) th,
+#papers table.remove:has(th:hover) td,
+#papers table.remove th:hover,
+#papers table.remove tr:hover td {
+    background-color: #e57373;
+}
+
+#papers table.remove,
+#papers table.addLine {
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(74, 109, 167, 0.3);
+}
+#papers table.remove,
+#papers table.remove th,
+#papers table.remove td {
+    cursor: not-allowed;
+}
+
+#papers table.addLine,
+#papers table.addLine th,
+#papers table.addLine td {
+    cursor: pointer;
+}
+#papers table.addLine:hover th,
+#papers table.addLine:hover td {
+    background-color: #81c784;
+}
+
+@media (max-width: 600px) {
+    #papers {
+        gap: 16px;
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    #papers .a4 {
+        min-height: 0;
+        padding: 16px;
+    }
+
+    #papers table th,
+    #papers table td {
+        padding: 7px 6px;
+        font-size: 12px;
+    }
+
+    #papers table caption {
+        gap: 8px;
+        font-size: 18px;
+    }
+
+    #papers table caption::before {
+        flex: 0 0 22px;
+        width: 22px;
+        height: 22px;
+    }
+}
+
+body.export-image #papers {
+    display: block;
+    width: 210mm;
+    height: 297mm;
+    margin: 0;
+    padding: 0;
+    zoom: 1;
+}
+
+body.export-image #papers .a4 {
+    width: 210mm;
+    max-width: 210mm;
+    min-height: 0;
+    height: 297mm;
+    margin: 0;
+    padding: 10mm;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+#papers .a4 {
+    padding: 20mm 16mm 16mm;
+    border: 1px solid #cbd7e6;
+    border-radius: 6px;
+    background-color: #ffffff;
+    box-shadow: 0 10px 28px rgba(23, 43, 77, 0.14);
+}
+
+#papers .sheet_actions {
+    top: 5mm;
+    right: 6mm;
+    gap: 8px;
+}
+
+#papers table caption {
+    position: relative;
+    display: table-caption;
+    caption-side: top;
+    width: 100%;
+    margin: 0 0 16px;
+    padding: 0 0 4px;
+    white-space: nowrap;
+    text-align: left;
+}
+
+#papers table caption::before {
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 10px;
+}
+
+#papers table caption::after {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    display: block;
+    width: 40%;
+    flex: none;
+    transform: translateY(-50%);
+}
+
+@media (max-width: 600px) {
+    #papers {
+        padding-top: 150px;
+    }
+
+    #papers .a4 {
+        padding: 20mm 12mm 14mm;
+    }
+
+    #papers table caption::after {
+        width: 28%;
+    }
+}
+
+@media (max-width: 400px) {
+    #papers {
+        padding-top: 170px;
+    }
+
+    #papers .a4 {
+        padding: 20mm 10px 12mm;
+    }
+
+    #papers table caption {
+        font-size: 16px;
+    }
+
+    #papers table caption::before {
+        flex: 0 0 18px;
+        width: 18px;
+        height: 18px;
+        margin-right: 7px;
+    }
+
+    #papers table caption::after {
+        width: 20%;
+    }
+}
+
+body.export-image #papers .a4 {
+    padding: 10mm;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+#papers .a4 {
+    padding: 16mm 12mm 12mm;
+    border-color: #b8c7da;
+    box-shadow: 0 16px 36px rgba(15, 31, 55, 0.24);
+}
+
+#papers table {
+    border-color: #111111;
+}
+
+#papers table th {
+    border-right: 1px solid #172b4d;
+    border-bottom: 1px solid #172b4d;
+}
+
+#papers table td {
+    border-right: 1px solid #111111;
+    border-bottom: 1px solid #111111;
+}
+
+@media (max-width: 600px) {
+    #papers .a4 {
+        padding: 16mm 10mm 12mm;
+    }
+}
+
+@media (max-width: 400px) {
+    #papers .a4 {
+        padding: 16mm 8px 10mm;
+    }
+}
+#papers .sheet_actions > span {
+    outline: 2px solid transparent;
+    outline-offset: 1px;
+    box-shadow: 0 1px 3px rgba(23, 43, 77, 0.08);
+    transition: background-color 160ms ease, border-color 160ms ease, outline-color 160ms ease, box-shadow 160ms ease, transform 120ms ease;
+}
+
+#papers .sheet_actions > span:hover {
+    border-color: #4a6da7;
+    outline-color: #4a6da7;
+    background-color: #e8efff;
+    box-shadow: 0 2px 5px rgba(23, 43, 77, 0.14);
+}
+
+#papers .sheet_actions > span:focus-visible {
+    border-color: #4a6da7;
+    outline-color: #4a6da7;
+}
+
+#papers .sheet_actions > span:active {
+    transform: scale(0.96) translateY(1px);
+    box-shadow: inset 0 2px 4px rgba(23, 43, 77, 0.18);
+}
+#papers {
+    gap: 28.8px;
+    padding: 24px 19.2px 38.4px;
+}
+
+#papers .a4 {
+    zoom: 1.2;
+}
+
+@media (max-width: 600px) {
+    #papers {
+        gap: 19.2px;
+        padding: 24px 12px 38.4px;
+    }
+}
+
+
+body.export-image #papers {
+    gap: 0;
+    padding: 0;
+}
+
+body.export-image #papers .a4 {
+    zoom: 1 !important;
+}
+
+table,
+table th,
+table td {
+    border-radius: 0;
+}
+
+main > .empty-state {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 24px;
+    pointer-events: none;
+}
+
+main:has(#papers .a4) > .empty-state,
+body.export-image .empty-state {
+    display: none !important;
+}
+
+.empty-state p {
+    box-sizing: border-box;
+    max-width: min(480px, 100%);
+    margin: 0;
+    padding: 24px 32px;
+    border: 1px solid #dce4ef;
+    border-radius: 15px;
+    background-color: #ffffff;
+    box-shadow: 0 0 24px rgba(15, 31, 55, 0.24);
+    color: #344b6b;
+    font-size: 18px;
+    line-height: 1.5;
+    text-align: center;
+}

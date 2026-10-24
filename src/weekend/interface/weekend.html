@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="style/nav.css">
     <link rel="stylesheet" href="style/aside.css">
     <link rel="stylesheet" href="style/main.css">
+    <link rel="stylesheet" href="style/print.css">
 
     <title>Document</title>
 </head>
@@ -16,12 +17,13 @@
     
     <aside>
 
-        <div id="returnMenu">↖️</div>
+ 
 
         <h2>Montagem</h2>
+        <p class="aside-subtitle">Configure a reunião e gere o documento.</p>
 
         <fieldset>
-            <legend>Dia da reunião:</legend>
+            <legend><img class="calendar-icon" src="../../../icons/dark/calendar.png" alt=""> Dia da reunião</legend>
 
             <label>
                 <input type="radio" name="dia" value="6">
@@ -34,42 +36,53 @@
             </label>
         </fieldset>
 
-        <label for="mes">Selecione o mês:</label>
+        <div class="month-card">
+            <label for="mes"><img class="calendar-icon" src="../../../icons/dark/calendar.png" alt=""> Selecione o mês</label>
 
-        <select name="mes" id="mes">
-            <option value="0">Janeiro</option>
-            <option value="1">Fevereiro</option>
-            <option value="2">Março</option>
-            <option value="3">Abril</option>
-            <option value="4">Maio</option>
-            <option value="5">Junho</option>
-            <option value="6">Julho</option>
-            <option value="7">Agosto</option>
-            <option value="8">Setembro</option>
-            <option value="9">Outubro</option>
-            <option value="10">Novembro</option>
-            <option value="11">Dezembro</option>
-        </select>
+            <select name="mes" id="mes">
+                <option value="0">Janeiro</option>
+                <option value="1">Fevereiro</option>
+                <option value="2">Março</option>
+                <option value="3">Abril</option>
+                <option value="4">Maio</option>
+                <option value="5">Junho</option>
+                <option value="6">Julho</option>
+                <option value="7">Agosto</option>
+                <option value="8">Setembro</option>
+                <option value="9">Outubro</option>
+                <option value="10">Novembro</option>
+                <option value="11">Dezembro</option>
+            </select>
+        </div>
 
-        <button type="submit">Montar</button>
+        <button type="submit">📄 Montar</button>
+
+        <hr class="sidebar-divider">
+
+        <section class="tool-panel" aria-label="Ferramentas de edi&#231;&#227;o">
+            <h3>Ferramentas</h3>
+            <nav>
+                <div id="Table_remove"><img src="../../../icons/dark/removeTable.png" alt=""><span>Remover linha / tabela</span></div>
+                <div id="Table_addLine"><img src="../../../icons/dark/addTable.png" alt=""><span>Adicionar linha</span></div>
+                <div id="scale_up"><img src="../../../icons/dark/plus.png" alt=""><span>Aumentar zoom</span></div>
+                <div id="scale_down"><img src="../../../icons/dark/minus.png" alt=""><span>Diminuir zoom</span></div>
+                <div id="download"><img src="../../../icons/dark/download.png" alt=""><span>Baixar</span></div>
+            </nav>
+            <div class="details"></div>
+ 
+        </section>
 
     </aside>
 
     <main>
 
-         <nav>
-            <div id="Table_remove"><img src="../../../icons/dark/removeTable.png"></div>
-            <div id="Table_addLine"><img src="../../../icons/dark/addTable.png"></div> 
-            <div id="download"><img src="../../../icons/dark/download.png"></div>
-            <div id="scale_up"><img src="../../../icons/dark/plus.png"></div>
-            <div id="scale_down"><img src="../../../icons/dark/minus.png"></div>
-        </nav>  
-
-        <div class="details"></div>
-
         <section id="papers">
 
         </section>
+
+        <div class="empty-state" role="status">
+            <p>Selecione as opções e clique em Montar para gerar uma tabela.</p>
+        </div>
     
     </main>
 
@@ -134,21 +147,16 @@
             </div>
 
             <div data-type="download">
-
                 <div class="pdf-option">
                     <span><img src="../../../icons/dark/pdf.png"></span>
                     <span><strong>.pdf</strong></span>
                 </div>
-
                 <hr>
-
                 <div class="img-option">
                     <span><img src="../../../icons/dark/addImg.png"></span>
-                    <span><strong>.img</strong></span>
+                    <span><strong>.png</strong></span>
                 </div>
-
             </div>
-
             <div data-type="themeErro">
 
                 <span class="main-text">

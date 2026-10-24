@@ -8,29 +8,26 @@ import { TablesState_tools } from "../TableManage/tableState_control.js"
 //------------------------------------
 
 export function missingTR(){
-
-    const missingTR = []
-    const tables = document.querySelectorAll(`table`)
-
-    for(let table of tables){
-        const trs = [...table.querySelectorAll(`tr`)]
-        const Line = trs.find(e => e.style.display == `none`)
-        if(Line) missingTR.push(table) ; continue
-    }
-
-    return missingTR
+    return [...document.querySelectorAll(`#papers table`)].filter(table =>
+        [...table.querySelectorAll(`tbody tr`)].some(row => getComputedStyle(row).display === `none`)
+    )
 }
 
-// Visibility is the tr that have´n the display searching for
+// Visibility is the tr that has display none when a row was removed.
 export function checkTRLimit(tr,display){
-   
     const table = tr.closest(`table`)
-    const trs = [...table.querySelectorAll(`tbody tr`)]
-    const visibility = trs.find(e => getComputedStyle(e).display != display)
- 
-    if(display == `none` && !visibility) return removeclicked(table.querySelector(`th`))
-    if(!visibility) table.classList.remove(`addLine`)
-        
+    if(!table) return
+
+    const rows = [...table.querySelectorAll(`tbody tr`)]
+    const hasHiddenRows = rows.some(row => getComputedStyle(row).display === `none`)
+
+    if(display === `none`){
+        const hasVisibleRows = rows.some(row => getComputedStyle(row).display !== `none`)
+        if(!hasVisibleRows) removeclicked(table.querySelector(`th`))
+        return
+    }
+
+    if(display === `table-row` && !hasHiddenRows) table.classList.remove(`addLine`)
 }
 
 //------------------------------------

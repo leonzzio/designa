@@ -6,6 +6,32 @@ import { handleKeydown } from "./TableManage/manage_keydown.js"
 import { injectTablesState } from "./state_control/injectState.js"
 import { TablesState_tools } from "./TableManage/tableState_control.js"
 import { addImg } from "./sheet/sheetManage.js"
+
+const papers = document.getElementById(`papers`)
+const toolButtons = document.querySelectorAll(`.tool-panel > nav > div`)
+
+function hasTables(){
+    return papers.querySelector(`table`) !== null
+}
+
+function updateToolsAvailability(){
+    const disabled = !hasTables()
+
+    toolButtons.forEach(button => {
+        button.setAttribute(`aria-disabled`, String(disabled))
+    })
+
+    if(disabled){
+        const activeButton = document.querySelector(`.tool-panel > nav > div.click`)
+        if(activeButton) DeactivateButton(activeButton)
+
+        const detailsPanel = document.querySelector(`.tool-panel > .details`)
+        if(detailsPanel.classList.contains(`active`)) detailsPanel.classList.remove(`active`)
+    }
+}
+
+updateToolsAvailability()
+new MutationObserver(updateToolsAvailability).observe(papers, { childList: true, subtree: true })
 // -------------------------
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -39,13 +65,6 @@ document.querySelector(`aside button`).addEventListener(`click`, ()=>{
 
 // ---------------------------------
 
-document.querySelector(`div#returnMenu`).addEventListener(`click`, ()=>{
-    TablesState_tools.saveOnDB()
-})
-
-
-// ---------------------------------
-
 document.getElementById(`papers`).addEventListener(`click`,(e)=>{
 
     const clicked = e.target.closest(`span`)
@@ -64,15 +83,16 @@ document.getElementById(`papers`).addEventListener('focusout', (e)=> handleKeydo
 document.querySelector(`div.details`).addEventListener(`click`, (e)=>{
 
     const clicked = e.target.closest(`div.pdf-option, div.img-option`)
-    if(!clicked || !e.currentTarget.contains(clicked)) return
+    if(!clicked || !e.currentTarget.contains(clicked) || !hasTables()) return
 
     const option = clicked.classList.contains(`pdf-option`) ? `pdf-option` : `img-option`
-    dispatcher(option,clicked)
+    dispatcher(option, clicked)
 })
 
 document.querySelector(`nav`).addEventListener(`click`, (e)=>{
 
     e.stopPropagation()
+    if(!hasTables()) return updateToolsAvailability()
     const clicked = e.target.closest(`div`)
     if(!clicked) return DeactivateButton()
 
