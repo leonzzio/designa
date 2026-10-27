@@ -1,25 +1,79 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style_menu.css">
-    <title>Document</title>
+    <link rel="stylesheet" href="style_meno.css">
+    <title>Bem vindo</title>
 </head>
 <body>
-    
-    <h1>Bem vindo ao seu novo projeto</h1>
-    
-    <div id="options">
-
-        <div id="meio-Semana">meio de semana</div>
-        <div id="weekend">fim de semana</div>
-
+    <div id="options" class="app-sidebar" role="navigation" aria-label="Navegação da aplicação">
+        <a class="app-sidebar__link is-current" href="../../menu/interface/menu.html" aria-current="page" aria-label="Início" title="Início">
+            <span class="app-sidebar__icon" aria-hidden="true">⌂</span>
+            <span class="app-sidebar__label">Início</span>
+        </a>
+        <button id="meio-Semana" type="button">Meio de semana</button>
+        <button id="weekend" type="button">Fim de semana</button>
     </div>
 
+    <main class="home-content">
+        <div class="content-column">
+            <header class="welcome-header">
+                <h1>Bem vindo</h1>
+                <time datetime="2026-10-27">27 de outubro de 2026</time>
+            </header>
+
+                <div class="message-copy">
+                    <p>Estamos andando pela fé, não pela vista.</p>
+                    <cite>2 Cor. 5:7</cite>
+                </div>
+
+            <section class="content-card settings-card" aria-labelledby="settings-title">
+                <h2 id="settings-title"><span class="section-icon" aria-hidden="true">⚙</span>Configurações</h2>
+                <div class="settings-grid">
+                    <div class="setting-group">
+                        <label for="language">Idioma</label>
+                        <select id="language" disabled>
+                            <option selected>Português</option>
+                        </select>
+                        <small>*mais idiomas em breve</small>
+                    </div>
+                    <div class="setting-group">
+                        <label for="font">Fonte</label>
+                        <select id="font" disabled>
+                            <option selected>Padrão</option>
+                        </select>
+                    </div>
+                    <fieldset class="setting-group theme-group" disabled>
+                        <legend>Tema</legend>
+                        <div class="theme-options">
+                            <button type="button" class="theme-option is-selected" aria-pressed="true">☀ Claro</button>
+                            <button type="button" class="theme-option" aria-pressed="false">☾ Escuro</button>
+                        </div>
+                    </fieldset>
+                </div>
+            </section>
+
+            <section class="content-card" aria-labelledby="database-title">
+                <h2 id="database-title"><span class="section-icon" aria-hidden="true">▤</span>Banco de dados</h2>
+                <div class="action-list">
+                    <button class="action-button" type="button" disabled><span aria-hidden="true">📂</span>Abrir</button>
+                    <button class="action-button" type="button" disabled><span aria-hidden="true">↗</span>Exportar dados</button>
+                    <button class="action-button" type="button" disabled><span aria-hidden="true">↓</span>Download</button>
+                </div>
+            </section>
+
+            <section class="content-card contact-card" aria-labelledby="contact-title">
+                <h2 id="contact-title"><span class="section-icon" aria-hidden="true">✉</span>Contato</h2>
+                <p>Se deseja dar alguma sugestão de melhoria, relatar problema ou ter acesso a codigo fonte:</p>
+                <div class="action-list">
+                    <button class="action-button" type="button" disabled><span aria-hidden="true">✉</span>Email</button>
+                    <a class="action-button" href="https://github.com/leonzzio" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">⌘</span>Github</a>
+                </div>
+            </section>
+        </div>
+    </main>
+
     <script src="../logic/logic_menu.js" type="module"></script>
-
-
 </body>
 </html>
- 

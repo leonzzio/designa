@@ -1,0 +1,415 @@
+/* ===== Variáveis e cores globais ===== */
+:root {
+    color-scheme: light;
+    --color-primary: #4a6da7;
+    --color-primary-dark: #304d78;
+    --color-primary-soft: #eaf0f9;
+    --color-background: #f5f7fb;
+    --color-surface: #fff;
+    --color-text: #26364c;
+    --color-muted: #687b94;
+    --color-border: #dce4ef;
+    --app-sidebar-width: 130px;
+}
+
+/* ===== Estrutura geral da Home ===== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+button,
+select {
+    font: inherit;
+}
+
+/* ===== Barra lateral da aplicação ===== */
+.app-sidebar {
+    box-sizing: border-box;
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 20;
+    display: flex;
+    width: var(--app-sidebar-width);
+    flex-direction: column;
+    gap: 12px;
+    padding: 26px 15px;
+    background: #4a6da7;
+}
+
+.app-sidebar__link,
+#meio-Semana,
+#weekend {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    width: 100%;
+    min-height: 78px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 6px;
+    border: 1px solid rgb(255 255 255 / 24%);
+    border-radius: 12px;
+    color: #fff;
+    font-size: 12px;
+    text-align: center;
+    transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.app-sidebar__link {
+    text-decoration: none;
+}
+
+#meio-Semana,
+#weekend {
+    background: transparent;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.app-sidebar__link:hover,
+.app-sidebar__link.is-current,
+#meio-Semana:hover,
+#weekend:hover {
+    border-color: rgb(255 255 255 / 42%);
+    background: rgb(255 255 255 / 16%);
+}
+
+.app-sidebar__link.is-current::before {
+    position: absolute;
+    inset: 12px auto 12px -16px;
+    width: 4px;
+    border-radius: 0 4px 4px 0;
+    background: #fff;
+    content: "";
+}
+
+.app-sidebar__icon,
+#meio-Semana::before,
+#weekend::before {
+    font-size: 24px;
+    line-height: 1;
+}
+
+#meio-Semana::before {
+    content: "📖";
+}
+
+#weekend::before {
+    content: "🗓";
+}
+
+.app-sidebar__link:focus-visible,
+#meio-Semana:focus-visible,
+#weekend:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+body.export-image .app-sidebar {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    :root {
+        --app-sidebar-width: 76px;
+    }
+
+    .app-sidebar {
+        padding: 18px 9px;
+    }
+
+    .app-sidebar__link,
+    #meio-Semana,
+    #weekend {
+        min-height: 62px;
+        padding: 8px 4px;
+        font-size: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app-sidebar__link,
+    #meio-Semana,
+    #weekend {
+        transition: none;
+    }
+}
+/* ===== Cabeçalho e data ===== */
+.home-content {
+    min-height: 100vh;
+    margin-left: var(--app-sidebar-width);
+    padding: 48px 48px 48px clamp(18px, 2vw, 30px);
+}
+
+.content-column {
+    display: grid;
+    width: min(100%, 1120px);
+    gap: 18px;
+    margin: 0;
+}
+
+.welcome-header {
+    padding: 0 0 4px;
+}
+
+.welcome-header h1 {
+    margin: 0;
+    color: var(--color-primary-dark);
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.15;
+}
+
+.welcome-header time {
+    display: block;
+    margin-top: 8px;
+    color: var(--color-muted);
+    font-size: clamp(17px, 2vw, 22px);
+}
+
+/* ===== Texto da mensagem bíblica ===== */
+
+.message-copy {
+    padding-left: 22px;
+    border-left: 1px solid #c5d4e9;
+}
+
+.message-copy p {
+    margin: 0 0 8px;
+    color: var(--color-primary-dark);
+    font-size: clamp(18px, 2vw, 23px);
+    line-height: 1.4;
+}
+
+.message-copy cite {
+    color: var(--color-muted);
+    font-size: 16px;
+    font-style: normal;
+}
+
+/* ===== Cartões de configurações, banco de dados e contato ===== */
+.content-card {
+    min-width: 0;
+    padding: 23px 26px;
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    background: var(--color-surface);
+    box-shadow: 0 3px 12px rgb(34 58 91 / 4%);
+}
+
+.content-card h2 {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0 0 20px;
+    color: var(--color-primary-dark);
+    font-size: 25px;
+    font-weight: 600;
+}
+
+.section-icon {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    font-size: 21px;
+}
+
+/* ===== Controles de idioma, fonte e tema ===== */
+.settings-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.setting-group {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 9px;
+    padding: 0 22px;
+    border: 0;
+    border-left: 1px solid var(--color-border);
+}
+
+.setting-group:first-child {
+    padding-left: 0;
+    border-left: 0;
+}
+
+.setting-group:last-child {
+    padding-right: 0;
+}
+
+.setting-group label,
+.setting-group legend {
+    padding: 0;
+    color: var(--color-text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.setting-group select,
+.theme-options {
+    width: 100%;
+    min-width: 0;
+    height: 46px;
+    border: 1px solid #cad7e8;
+    border-radius: 9px;
+    background: #fbfcfe;
+    color: var(--color-text);
+}
+
+.setting-group select {
+    padding: 0 12px;
+}
+
+.setting-group small {
+    color: var(--color-muted);
+    font-size: 12px;
+}
+
+.theme-group {
+    margin: 0;
+}
+
+.theme-options {
+    display: flex;
+    padding: 4px;
+}
+
+.theme-option {
+    min-width: 0;
+    flex: 1;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+.theme-option.is-selected {
+    background: var(--color-primary-soft);
+    color: var(--color-primary-dark);
+}
+
+/* ===== Botões e estados de interação ===== */
+.action-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.action-button {
+    display: inline-flex;
+    min-width: 150px;
+    min-height: 52px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 18px;
+    border: 1px solid #cbd8e9;
+    border-radius: 9px;
+    background: #fbfcfe;
+    color: var(--color-primary-dark);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.action-button > span {
+    color: var(--color-primary);
+    font-size: 18px;
+}
+
+a.action-button:focus-visible {
+    outline: 3px solid #90acd7;
+    outline-offset: 3px;
+}
+
+.action-button:not(:disabled):hover {
+    border-color: var(--color-primary);
+    background: var(--color-primary-soft);
+}
+
+button:disabled,
+select:disabled,
+fieldset:disabled {
+    cursor: not-allowed;
+    opacity: 0.72;
+}
+
+.contact-card > p {
+    max-width: 720px;
+    margin: -4px 0 18px;
+    color: var(--color-muted);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .action-button {
+        transition: none;
+    }
+}
+
+/* ===== Responsividade ===== */
+@media (max-width: 900px) {
+    .home-content {
+        padding: 36px 28px;
+    }
+
+    .settings-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .setting-group,
+    .setting-group:first-child,
+    .setting-group:last-child {
+        padding: 0;
+        border: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .home-content {
+        padding: 28px 16px;
+    }
+
+    .content-card {
+        padding: 19px 17px;
+    }
+
+    .content-card h2 {
+        gap: 12px;
+        font-size: 21px;
+    }
+
+    .message-copy {
+        padding-left: 14px;
+    }
+
+    .action-button {
+        min-width: min(100%, 145px);
+        flex: 1 1 145px;
+    }
+}
