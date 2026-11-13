@@ -5,6 +5,11 @@ import { Template_Manage } from "../utilities.js";
 
 export async function injectTablesState(){
 
+    if(!document.querySelector(`section#papers`)){
+        await window.search.preloadWeekendState()
+        return
+    }
+
     const { state, Img } = await TablesState_tools.loadState_DB()
     if(!state) return
 

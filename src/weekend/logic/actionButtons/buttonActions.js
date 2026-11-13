@@ -56,30 +56,14 @@ export async function exportDocument(format = `pdf`) {
         const firstCaption = tables[0]?.querySelector(`caption`)?.textContent.trim()
         const lastCaption = tables[tables.length - 1]?.querySelector(`caption`)?.textContent.trim()
         const valueString = !firstCaption || !lastCaption
-            ? `Designações`
+            ? `Arranjo`
             : tables.length === 1
-                ? `Designação de ${firstCaption}`
-                : `Designações de ${firstCaption} - ${lastCaption}`
+                ? `Arranjo de ${firstCaption}`
+                : `Arranjo de ${firstCaption} - ${lastCaption}`
 
         return await window.download.pdf(valueString)
     } catch (error) {
         console.error(`Failed to export document as ${format}`, error)
         window.alert(`Não foi possível exportar o documento como ${format.toUpperCase()}. Consulte o console para detalhes.`)
     }
-}
-// Change sheet scale
-let currentScale = 1;
-export function scale(value){
-
-    const main = document.querySelector(`main`)
-
-    const op = value == "+"? 1 : -1
-    const newScale = Math.round((currentScale + (op * 0.1)) * 10) / 10
-
-    // define the max and min value
-    if(newScale > 1.3 || newScale < 0.8) return
-    currentScale = newScale
-
-    main.style.setProperty("--scale", newScale)
-
 }

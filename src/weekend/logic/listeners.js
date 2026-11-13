@@ -10,6 +10,10 @@ import { addImg } from "./sheet/sheetManage.js"
 const papers = document.getElementById(`papers`)
 const toolButtons = document.querySelectorAll(`.tool-panel > nav > div`)
 
+document.getElementById(`meio-Semana`).addEventListener(`click`, () => {
+    window.adress.switch(`midweek`)
+})
+
 function hasTables(){
     return papers.querySelector(`table`) !== null
 }

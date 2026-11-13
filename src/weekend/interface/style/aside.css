@@ -201,7 +201,7 @@ aside button:active {
 
 .tool-panel {
     --tool-control-height: 82px;
-    --tool-gap: 10px;
+    
     position: relative;
     margin-top: 14px;
 }

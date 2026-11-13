@@ -32,6 +32,8 @@ contextBridge.exposeInMainWorld(`SaveState`,{
 
 contextBridge.exposeInMainWorld(`search`,{
 
+    preloadWeekendState:()=> ipcRenderer.invoke(`weekend:preload`),
+
     // weekend
     theme:(index)=>{
         return ipcRenderer.invoke(`search`,{look:"theme", data:index})
@@ -43,7 +45,12 @@ contextBridge.exposeInMainWorld(`search`,{
 
     arrayImg:()=>{
         return ipcRenderer.invoke(`search`,{look:"arrayImg", data:0},true)
-    }
+    },
+
+    pushMonths:()=> ipcRenderer.invoke(`pushMonths`),
+    pushWeeks:(month, year, monthKey)=> ipcRenderer.invoke(`pushWeeks`, month, year, monthKey),
+    pushContent:(content)=> ipcRenderer.invoke(`pushContent`, content),
+    cachedMonths:()=> ipcRenderer.invoke(`months:cached`)
 })
 
 // ----------------------------

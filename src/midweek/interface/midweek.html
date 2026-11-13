@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../shared/interface/sidebar.css">
+    <link rel="stylesheet" href="midweek.css">
+    <title>Meio de semana</title>
+
+</head>
+<body>
+
+    <div class="app-sidebar" role="navigation" aria-label="Navegação da aplicação">
+        <a class="app-sidebar__link" href="../../menu/interface/menu.html" aria-label="Início" title="Início">
+            <span class="app-sidebar__icon" aria-hidden="true">&#8962;</span>
+            <span class="app-sidebar__label">Início</span>
+        </a>
+        <a class="app-sidebar__link is-current" href="midweek.html" aria-current="page" aria-label="Meio de semana" title="Meio de semana">
+            <span class="app-sidebar__icon" aria-hidden="true">&#128214;</span>
+            <span class="app-sidebar__label">Meio de semana</span>
+        </a>
+        <a class="app-sidebar__link" href="../../weekend/interface/weekend.html" aria-label="Fim de semana" title="Fim de semana">
+            <span class="app-sidebar__icon" aria-hidden="true">&#128467;&#65039;</span>
+            <span class="app-sidebar__label">Fim de semana</span>
+        </a>
+    </div>
+
+    <aside class="midweek-sidebar" aria-label="Meses e ferramentas">
+        <h2 class="header">Meses</h2>
+
+        <div class="month_week" role="group" aria-label="Meses disponíveis">
+            <div class="months"></div>
+            <button class="weeks-back" type="button" aria-label="Voltar para os meses" hidden>⬅️</button>
+            <div class="weeks" hidden></div>
+        </div>
+        
+        <hr class="sidebar-divider">
+
+        <section class="tools-section" aria-labelledby="tools-title">
+            <h3 id="tools-title">Ferramentas</h3>
+            <div class="tools-list">
+                <button class="tool-button" type="button">
+                    <img src="../../../icons/dark/download.png" alt="">
+                    <span>Baixar</span>
+                </button>
+                <button class="tool-button" type="button">
+                    <img src="../../../icons/dark/calendar.png" alt="">
+                    <span>semana sem reunião</span>
+                </button>
+            </div>
+        </section>
+    </aside>
+
+    <script src="../logic/Search4content.js" type="module"></script>
+</body>
+</html>

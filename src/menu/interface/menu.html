@@ -3,17 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../shared/interface/sidebar.css">
     <link rel="stylesheet" href="style_meno.css">
     <title>Bem vindo</title>
 </head>
 <body>
     <div id="options" class="app-sidebar" role="navigation" aria-label="Navegação da aplicação">
         <a class="app-sidebar__link is-current" href="../../menu/interface/menu.html" aria-current="page" aria-label="Início" title="Início">
-            <span class="app-sidebar__icon" aria-hidden="true">⌂</span>
+            <span class="app-sidebar__icon" aria-hidden="true">&#8962;</span>
             <span class="app-sidebar__label">Início</span>
         </a>
-        <button id="meio-Semana" type="button">Meio de semana</button>
-        <button id="weekend" type="button">Fim de semana</button>
+        <button id="meio-Semana" type="button">
+            <span class="app-sidebar__icon" aria-hidden="true">&#128214;</span>
+            <span class="app-sidebar__label">Meio de semana</span>
+        </button>
+        <button id="weekend" type="button">
+            <span class="app-sidebar__icon" aria-hidden="true">&#128467;&#65039;</span>
+            <span class="app-sidebar__label">Fim de semana</span>
+        </button>
     </div>
 
     <main class="home-content">

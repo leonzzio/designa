@@ -10,8 +10,6 @@ main {
  
     position: relative;
     overflow: auto;
-
-    --scale:1;
 }
 
 /* =========================
@@ -102,8 +100,6 @@ body.export-image #papers table th {
     margin: 0%;
     padding: 0%;
 
-    zoom: var(--scale);
-
 }
 
 .a4 {
@@ -121,7 +117,7 @@ body.export-image #papers table th {
 
     margin-top: 80px;
     transform-origin: center;
-    zoom: var(--scale);
+    zoom: 1.2;
 
 }  
 
@@ -756,10 +752,6 @@ body.export-image #papers .a4 {
 #papers {
     gap: 28.8px;
     padding: 24px 19.2px 38.4px;
-}
-
-#papers .a4 {
-    zoom: 1.2;
 }
 
 @media (max-width: 600px) {

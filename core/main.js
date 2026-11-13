@@ -3,8 +3,13 @@ import { writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import path from 'path'
 import { dbManage } from '../DB/DB_manage.js';
+import { buscarEProcessar, getweeks, pushContent } from './Scraping.js';
 
 let win;
+let weekendStateCache;
+let monthsPromise;
+let monthsCache;
+const weeksPromises = new Map();
 function createWindow(){
 
     win = new BrowserWindow({
@@ -20,17 +25,105 @@ function createWindow(){
     win.loadFile('src/menu/interface/menu.html');
 }
 
-// Used to change adress
+// Used to change address
+const pagePaths = new Map([
+    [`weekend`, `src/weekend/interface/weekend.html`],
+    [`midweek`, `src/midweek/interface/midweek.html`]
+])
+
 ipcMain.on(`adress`, async (event,local)=>{
-    win.loadFile(`src/weekend/interface/${local}.html`)
+    const pagePath = pagePaths.get(local)
+    if (!pagePath) {
+        console.error(`Unknown page address:`, local)
+        return
+    }
+
+    await win.loadFile(pagePath)
 })
 
 ipcMain.handle(`search`, (event,request,read)=>{
+    if(read && weekendStateCache && Object.hasOwn(weekendStateCache, request.look)){
+        return weekendStateCache[request.look]
+    }
+
     return dbManage(request.look,request.data,read)
 })
 
+ipcMain.handle(`pushMonths`, ()=>{
+    return getMonths()
+})
+
+ipcMain.handle(`pushWeeks`, (event, month, year, monthKey)=>{
+    return getWeeks(month, year, monthKey)
+})
+
+ipcMain.handle(`pushContent`, (event, content)=>{
+    return pushContent(content)
+})
+
+ipcMain.handle(`months:cached`, ()=>{
+    return getMonths()
+})
+
+function getMonths() {
+    if (monthsCache !== undefined) {
+        return Object.keys(monthsCache)
+    }
+
+    if (!monthsPromise) {
+        monthsPromise = buscarEProcessar(`https://www.jw.org/pt/biblioteca/jw-apostila-do-mes/`, `months`)
+            .then(months => {
+                monthsCache = Object.fromEntries(months.map(month => [month, null]))
+                return Object.keys(monthsCache)
+            })
+            .catch(error => {
+                monthsPromise = undefined
+                throw error
+            })
+    }
+
+    return monthsPromise
+}
+
+async function getWeeks(month, year, monthKey) {
+    await getMonths()
+
+    if (typeof monthKey !== `string` || !Object.hasOwn(monthsCache, monthKey)) {
+        throw new Error(`Unknown month selected for weeks lookup: ${monthKey}`)
+    }
+
+    if (Array.isArray(monthsCache[monthKey])) {
+        return monthsCache[monthKey]
+    }
+
+    let weeksPromise = weeksPromises.get(monthKey)
+    if (!weeksPromise) {
+        weeksPromise = getweeks(month, year)
+            .then(weeks => {
+                monthsCache[monthKey] = weeks
+                return weeks
+            })
+            .finally(() => {
+                weeksPromises.delete(monthKey)
+            })
+        weeksPromises.set(monthKey, weeksPromise)
+    }
+
+    return weeksPromise
+}
+
+ipcMain.handle(`weekend:preload`, ()=>{
+    weekendStateCache = {
+        weekendState: dbManage(`weekendState`, 0, true),
+        arrayImg: dbManage(`arrayImg`, 0, true)
+    }
+    return true
+})
+
 ipcMain.on(`SaveState`, (event,state)=>{
-    return dbManage(state.local,state.data)
+    const result = dbManage(state.local,state.data)
+    weekendStateCache = undefined
+    return result
 })
 
 
@@ -160,14 +253,14 @@ async function saveDocumentImages(event) {
 
             const captions = sheets[index].captions
             const label = captions.length === 0
-                ? `Designação folha ${index + 1}`
+                ? `Arranjo folha ${index + 1}`
                 : captions.length === 1
-                    ? `Designação ${captions[0]}`
-                    : `Designação ${captions[0]}-${captions[captions.length - 1]}`
+                    ? `Arranjo de ${captions[0]}`
+                    : `Arranjo de ${captions[0]}-${captions[captions.length - 1]}`
             const baseName = label
                 .replace(/[<>:"/\\|?*\x00-\x1F]/g, `-`)
                 .replace(/[. ]+$/g, ``)
-                .slice(0, 150) || `Designação folha ${index + 1}`
+                .slice(0, 150) || `Arranjo folha ${index + 1}`
 
             savedFiles.push(await writeUniqueImage(result.filePaths[0], baseName, image.toPNG()))
         }

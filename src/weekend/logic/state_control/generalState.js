@@ -54,8 +54,4 @@ export function stuffsOn_sheet(Sheet){
     }
 }
 
-export function addImg(){
-
-    // precisa ser pelo electron men....
-    
-}
+ 

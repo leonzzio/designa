@@ -4,33 +4,36 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <link rel="stylesheet" href="../../shared/interface/sidebar.css">
     <link rel="stylesheet" href="style/general.css">
     <link rel="stylesheet" href="style/nav.css">
     <link rel="stylesheet" href="style/aside.css">
     <link rel="stylesheet" href="style/main.css">
     <link rel="stylesheet" href="style/print.css">
 
-    <title>Document</title>
+    <title>fim de semana</title>
 </head>
 
 <body>
     <div class="app-sidebar" role="navigation" aria-label="Navegação da aplicação">
         <a class="app-sidebar__link" href="../../menu/interface/menu.html" aria-label="Início" title="Início">
-            <span class="app-sidebar__icon" aria-hidden="true">⌂</span>
+            <span class="app-sidebar__icon" aria-hidden="true">&#8962;</span>
             <span class="app-sidebar__label">Início</span>
         </a>
-        <button id="meio-Semana" type="button">Meio de semana</button>
+        <button id="meio-Semana" type="button">
+            <span class="app-sidebar__icon" aria-hidden="true">&#128214;</span>
+            <span class="app-sidebar__label">Meio de semana</span>
+        </button>
 
         <a class="app-sidebar__link is-current" href="weekend.html" aria-current="page" aria-label="Fim de semana" title="Fim de semana">
-            <span class="app-sidebar__icon" aria-hidden="true">🗓</span>
+            <span class="app-sidebar__icon" aria-hidden="true">&#128467;&#65039;</span>
             <span class="app-sidebar__label">Fim de semana</span>
         </a>
     </div>
     
     <aside>
         <h2>Montagem</h2>
-        <p class="aside-subtitle">Configure a reunião e gere o documento.</p>
-
+     
         <fieldset>
             <legend><img class="calendar-icon" src="../../../icons/dark/calendar.png" alt=""> Dia da reunião</legend>
 
@@ -73,8 +76,6 @@
             <nav>
                 <div id="Table_remove"><img src="../../../icons/dark/removeTable.png" alt=""><span>Remover linha / tabela</span></div>
                 <div id="Table_addLine"><img src="../../../icons/dark/addTable.png" alt=""><span>Adicionar linha</span></div>
-                <div id="scale_up"><img src="../../../icons/dark/plus.png" alt=""><span>Aumentar zoom</span></div>
-                <div id="scale_down"><img src="../../../icons/dark/minus.png" alt=""><span>Diminuir zoom</span></div>
                 <div id="download"><img src="../../../icons/dark/download.png" alt=""><span>Baixar</span></div>
             </nav>
             <div class="details"></div>
