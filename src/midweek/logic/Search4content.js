@@ -1,3 +1,4 @@
+import { InjectingsCTR } from "./InjectContent.js"
 
 function buildOptions(dates) {
 
@@ -92,6 +93,18 @@ monthsContainer?.addEventListener(`click`, async event => {
 
 })
 
+
+function security(weekText) {
+	const matchingDate = Array.from(document.querySelectorAll(`div.content-midweek__date`))
+		.find(date => date.textContent === weekText)
+	const article = matchingDate?.closest(`article`)
+	if (!article) return false
+
+	article.scrollIntoView({behavior: `smooth`, block: `center`})
+	article.focus({preventScroll: true})
+	return true
+}
+
 const weeksContainer = document.querySelector(`div.month_week > div.weeks`)
 weeksContainer?.addEventListener(`click`, async event => {
 	if (!(event.target instanceof Element)) return
@@ -106,12 +119,17 @@ weeksContainer?.addEventListener(`click`, async event => {
 		const year = selectedMonthOption?.dataset.year
 		if (!year) throw new Error(`Could not find the year for the selected month.`)
 
-		await window.search.pushContent({
+		if (security(clickedWeek.textContent)) return
+
+		const content = await window.search.pushContent({
 			W: clickedWeek.textContent,
 			M: selectedMonth,
 			Y: year
 		})
+		 
+		InjectingsCTR(content,{W: clickedWeek.textContent,M: selectedMonth,})
+
 	} catch (error) {
-		console.error(`Falha ao enviar a semana e o mÃªs selecionados:`, error)
+		console.error(`Falha ao enviar a semana e o mess selecionados:`, error)
 	}
 })

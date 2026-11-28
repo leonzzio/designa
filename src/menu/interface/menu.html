@@ -64,7 +64,7 @@
             <section class="content-card" aria-labelledby="database-title">
                 <h2 id="database-title"><span class="section-icon" aria-hidden="true">▤</span>Banco de dados</h2>
                 <div class="action-list">
-                    <button class="action-button" type="button" disabled><span aria-hidden="true">📂</span>Abrir</button>
+                    <button id="open-name-manager" class="action-button" type="button"><span aria-hidden="true">📂</span>Abrir</button>
                     <button class="action-button" type="button" disabled><span aria-hidden="true">↗</span>Exportar dados</button>
                     <button class="action-button" type="button" disabled><span aria-hidden="true">↓</span>Download</button>
                 </div>
@@ -81,6 +81,59 @@
         </div>
     </main>
 
+        
+
+
+    <template>
+
+        <section class="name-manager" aria-labelledby="name-manager-title">
+
+            <button class="name-manager__close" type="button" aria-label="Fechar banco de nomes">&times;</button>
+
+            <header class="name-manager__header">
+                <h2 id="name-manager-title">Gerenciar nomes</h2>
+            </header>
+
+            <p class="name-manager__description">
+                Gerencie os nomes utilizados pelo preenchimento automático.
+            </p>
+
+            <div class="name-manager__controls">
+                <label class="name-manager__search">
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                        <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                        <path d="m16 16 4.5 4.5"></path>
+                    </svg>
+                    <input type="search" placeholder="Pesquisar nome..." aria-label="Pesquisar nome">
+                </label>
+                <button class="name-manager__add" type="button" aria-label="Adicionar nome">+</button>
+            </div>
+
+            <div class="name-manager__list-header">
+                <h3>Nomes cadastrados</h3>
+                <output class="name-manager__count" aria-live="polite">— registros</output>
+            </div>
+
+            <ul class="name-manager__list" aria-label="Lista de nomes cadastrados">
+                
+            </ul>
+
+        </section>
+    
+        <li class="name-manager__item">
+            <div class="name-manager__name" contenteditable="true" role="textbox" aria-label="Nome" spellcheck="false"></div>
+            <div class="name-manager__actions">
+                <button class="name-manager__action name-manager__action--delete" type="button">
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"></path>
+                    </svg>
+                </button>
+            </div>
+        </li>
+
+    </template>
+
+    <script src="../logic/DBmenu.js" type="module"></script>
     <script src="../logic/logic_menu.js" type="module"></script>
 </body>
 </html>

@@ -18,11 +18,11 @@ export async function getweeks(month, year) {
 
     const url = new URL(monthHref, `https://www.jw.org/`).href
     const weeks = await buscarEProcessar(url, `Weeks`)
-    console.log(monthsData, weeksData)
     return weeks
 }
 
-export function pushContent(date) {
+export function pushContent(date){
+
     if (typeof date.W !== `string`) {
        throw new TypeError(`Expected the selected week to be a string.`)
     }
@@ -33,7 +33,8 @@ export function pushContent(date) {
     }
 
     const url = new URL(href, `https://www.jw.org/`).href
-    console.log(url)
+    return buscarEProcessar(url, `content`)
+
 }
 
 function getMonthTitle(month, year) {
@@ -46,6 +47,38 @@ function manipularResposta(html,way){
 
     if(way == "months") return pushMonths($)
     if(way == "Weeks") return pushWeeks($)
+    if(way == "content") return extractContent($)
+}
+
+function extractContent($) {
+
+    const content = {
+        "DETAILS": {
+            "date":$("header h1").first().text().replace(/\s+/g, ` `).trim(),
+            "Cânticos": $("a").filter(function (){ return $(this).text().replace(/\s+/g, ` `).trim().includes(`Cântico`)}).map(function () {
+                return $(this).text().replace(/\s+/g, ` `).trim()}).get(),
+        },
+
+        "TESOUROS DA PALAVRA DE DEUS": (() => {
+            const heading = $("div.bodyTxt > div.dc-bleedToArticleEdge > h3").first()
+            const fallbackHeading = $("div.bodyTxt > h3").first()
+            return (heading.length ? heading : fallbackHeading).text().replace(/\s+/g, ` `).trim().slice(3)
+        })(),
+        "FAÇA SEU MELHOR NO MINISTÉRIO":$("div.dc-icon--wheat").nextUntil("div.dc-icon--sheep", "h3").map(function () {
+            return $(this).text().replace(/\s+/g, ` `).trim().slice(3)}).get(),
+
+        "NOSSA VIDA CRISTÃ": (() => {
+            const headings = []
+            $("div.dc-icon--sheep").nextAll("h3").each(function () {
+                const heading = $(this).text().replace(/\s+/g, ` `).trim()
+                if (heading.includes(`Estudo bíblico de congregação`) || heading.includes(`Comentários`)) return false
+                headings.push(heading.slice(3))
+            })
+            return headings
+        })()
+    } 
+    
+    return content
 }
 
 function pushMonths($) {
@@ -67,9 +100,7 @@ function pushMonths($) {
 }
 
 function pushWeeks($){
-    for (const week of Object.keys(weeksData)) {
-       delete weeksData[week]
-    }
+    const weeks = []
 
     $(`div.toc.cms-clearfix h2`).each(function () {
        const weekLink = $(this).find(`a`).first()
@@ -79,8 +110,12 @@ function pushWeeks($){
            throw new Error(`A workbook week is missing its title or href.`)
        }
 
-       weeksData[week] = href
+       weeks.push(week)
+
+       if (!Object.hasOwn(weeksData, week)) {
+           weeksData[week] = href
+       }
     })
 
-    return Object.keys(weeksData)
+    return weeks
 }

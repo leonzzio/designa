@@ -126,6 +126,12 @@ ipcMain.on(`SaveState`, (event,state)=>{
     return result
 })
 
+ipcMain.handle(`RemoveFromstate`, (_event, request) => {
+     
+     
+    return dbManage(request.where, request.adress)
+})
+
 
 ipcMain.handle(`img:add`, async () => {
 

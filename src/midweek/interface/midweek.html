@@ -51,6 +51,83 @@
         </section>
     </aside>
 
+    <main>
+      
+    </main>
+
+
+    <template>
+        <div class="lineTemplate">
+            <div class="line">
+                <div class="content-midweek__topic" contenteditable="true"></div>
+                <div class="content-midweek__participant" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Participante"></div>
+            </div>
+        </div>
+
+          <article class="content-midweek" aria-label="Programação semanal da reunião">
+            <button class="content-midweek__close" type="button"  >&times;</button>
+            <div class="content-midweek__grid">
+                <div class="content-midweek__program">
+                    <header class="content-midweek__header">
+                        <div class="content-midweek__date" contenteditable="true"></div>
+                         <div class="line">
+                             <div class="content-midweek__opening cantico" id="midweek-opening" contenteditable="true"></div>
+                            <div class="content-midweek__participant" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Participante: primeiro tópico de Tesouros"></div>
+                        </div>
+                    </header>
+
+                    <section class="content-midweek__section content-midweek__section--treasures" aria-labelledby="midweek-treasures">
+                        <div class="content-midweek__section-heading" id="midweek-treasures">
+                            <img class="content-midweek__icon" src="../../../icons/midweek/treasure.png" alt="">
+                            <h2>TESOUROS DA PALAVRA DE DEUS</h2>
+                        </div>
+                        <div class="line">
+                            <div class="content-midweek__topic" contenteditable="true"></div>
+                            <div class="content-midweek__participant" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Participante: primeiro tópico de Tesouros"></div>
+                        </div>
+                        <div class="line">
+                            <div class="content-midweek__topic" contenteditable="true">2. Joias espirituais</div>
+                            <div class="content-midweek__participant" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Participante: Joias espirituais"></div>
+                        </div>
+                        <div class="line">
+                            <div class="content-midweek__topic" contenteditable="true">3. Leitura da Bíblia</div>
+                            <div class="content-midweek__participant" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Participante: Leitura da Bíblia"></div>
+                        </div>
+                    </section>
+
+                    <section class="content-midweek__section content-midweek__section--ministry" aria-labelledby="midweek-ministry">
+                        <div class="content-midweek__section-heading" id="midweek-ministry">
+                            <img class="content-midweek__icon" src="../../../icons/midweek/ministry.png" alt="">
+                            <h2>FAÇA SEU MELHOR NO MINISTÉRIO</h2>
+                        </div>
+
+                    </section>
+
+                    <section class="content-midweek__section content-midweek__section--life" aria-labelledby="midweek-life">
+                        <div class="content-midweek__section-heading" id="midweek-life">
+                            <img class="content-midweek__icon" src="../../../icons/midweek/life.png" alt="">
+                            <h2>NOSSA VIDA CRISTÃ</h2>
+                        </div>
+                        
+                        <div class="content-midweek__topic cantico" contenteditable="true"></div>
+
+                        <div class="line">
+                           
+                        </div>
+                        <div class="line">
+                            <div class="content-midweek__topic cantico" contenteditable="true"></div>
+                            <div class="content-midweek__participant" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Participante: comentários finais"></div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+            <div class="autocomplete-suggestions" role="listbox" aria-label="Sugestões de nomes" hidden></div>
+        </article>
+
+    </template>
+    
+    <script src="../logic/GeneralInteractions.js" type="module"></script>
     <script src="../logic/Search4content.js" type="module"></script>
+    <script src="../logic/autoComplete.js" type="module"></script>
 </body>
 </html>
