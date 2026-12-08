@@ -105,6 +105,8 @@ function pushWeeks($){
     $(`div.toc.cms-clearfix h2`).each(function () {
        const weekLink = $(this).find(`a`).first()
        const week = weekLink.text().replace(/\s+/g, ` `).trim()
+       if (week.includes(`Programação de leitura da Bíblia para a Celebração`)) return
+
        const href = weekLink.attr(`href`)
        if (!week || !href) {
            throw new Error(`A workbook week is missing its title or href.`)

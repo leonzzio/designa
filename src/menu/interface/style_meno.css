@@ -225,6 +225,13 @@ select {
     font-size: 18px;
 }
 
+.github-icon {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    object-fit: contain;
+}
+
 a.action-button:focus-visible {
     outline: 3px solid #90acd7;
     outline-offset: 3px;
@@ -248,6 +255,11 @@ fieldset:disabled {
     color: var(--color-muted);
     font-size: 15px;
     line-height: 1.6;
+}
+
+.contact-card .action-button {
+    -webkit-user-select: text;
+    user-select: text;
 }
 
 /* Main container */

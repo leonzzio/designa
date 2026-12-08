@@ -6,9 +6,14 @@ import { dbManage } from '../DB/DB_manage.js';
 import { buscarEProcessar, getweeks, pushContent } from './Scraping.js';
 
 let win;
+
 let weekendStateCache;
 let monthsPromise;
+
+//  usada para guardar os valores de meses e semanas para a midweek
 let monthsCache;
+const weekContent = Object.create(null);
+
 const weeksPromises = new Map();
 function createWindow(){
 
@@ -57,8 +62,32 @@ ipcMain.handle(`pushWeeks`, (event, month, year, monthKey)=>{
     return getWeeks(month, year, monthKey)
 })
 
-ipcMain.handle(`pushContent`, (event, content)=>{
-    return pushContent(content)
+ipcMain.handle(`pushContent`, async (_event, selection)=>{
+    const selectedWeek = selection?.W
+    if (typeof selectedWeek !== `string`) {
+        throw new TypeError(`Expected the selected week to be a string.`)
+    }
+
+    if (Object.hasOwn(weekContent, selectedWeek)) {
+        return weekContent[selectedWeek]
+    }
+
+    const content = await pushContent(selection)
+    const date = content?.DETAILS?.date
+    if (typeof date !== `string` || !date.trim()) {
+        throw new Error(`Scraped workbook content is missing its date.`)
+    }
+
+    weekContent[date] = content
+    return content
+})
+
+ipcMain.handle(`midweek:no-meeting`, (_event, date, position)=>{
+    return dbManage(`midweekStateNoMeeting`, { date, posi: position })
+})
+
+ipcMain.handle(`midweek:no-meeting-remove`, (_event, date)=>{
+    return dbManage(`midweekStateNoMeetingRemove`, date)
 })
 
 ipcMain.handle(`months:cached`, ()=>{
@@ -121,7 +150,7 @@ ipcMain.handle(`weekend:preload`, ()=>{
 })
 
 ipcMain.on(`SaveState`, (event,state)=>{
-    const result = dbManage(state.local,state.data)
+    const result = dbManage(state.local,state.data,false,state.updateExisting)
     weekendStateCache = undefined
     return result
 })

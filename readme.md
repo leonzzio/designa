@@ -1,36 +1,47 @@
 # Coisas que quero adicionar (talvez)
- 
+
 - Dar opções de salvamento como pdf e png [Feito]
-- banco de dados global
- 
+
 # o que falta para terminar app?
 
 - Guardar dados em banco de dados local e depois resitituir dados para layout [Feito]
 
-- conseguir colocar nome dos participantes nos formulários apropriados
-    - Isso inclui sugestões com base no banco de dados global
+- conseguir colocar nome dos participantes nos formulários apropriados [feito]
+    - Isso inclui sugestões com base no banco de dados global [feito]
 
-- Concertar layout da folha para que fique simetrica e padronizada com restante do app
+- Possibilidade de marca semana como "sem reunião" [Feito]
+    - dedfinir layout pra botão [Feito]
+    - dedfinri layout da folha que irá aparecer [Feito]
+    - coordenação com a folha padrão no DB [Feito]
+
+- ta tendo problema na hora de manter a ordem nas folhas, resolva. [Feito]
+- Filtrar o rogramação de leitura da Bíblia para a Celebração no scraper [Feiito]
+
+- Concertar layout da folha para que fique simetrica e padronizada com restante do app [Feito]
     - da opção de excluir folha [Frito]
- 
-- Possibilidade de marca semana como "sem reunião"
-    - dedfinir layout pra isso
 
-- Gerar pdf e img do documento final 
+- salve os dados que são adicionado as divs._topics para que se o user editar isso mude no DB [Feito]
 
-- Mudar tema do app (claro e escuro) - Caso de tempo
-- Possibilita mudar fonte do app
+- Gerar pdf [feito]
+- ajuste aquela seta estranha tambem [feito]
+- colocar icons corretos nas opções de navegação [feito]
 
+-- Midweek encerrado --
+
+- Mudar tema do app (claro e escuro)
 - Banco de dados Global [Feito]
-- Mudar fonte para escrita
-- E adicionar forma de contato e github
+- E adicionar forma de contato e github [Feito]
 
 - Revisar como os dados são salvo no weekend e refinar pq ainda ta dando problema 
 
 - revisar funções/layout para prever possives bugs
-
+    - Resolver coisas simples e de grande importancia para funcionamento do app
+    e anotar concertos e melhorias para uma proxima versão do app
+    
+-- mvp do app encerrado --
 -----
 # Para proximas versão do app
+
 - Gerar arquivo que salva todos os dados importantes do app
     - Isso permitirá que eu carregue esse arquivo em outro computador e restaurar todos os dados
 - Mais um idioma 
@@ -39,5 +50,7 @@
 - aprimoramento do banco de dados, onde terá a opção de selecionar um nome e ver em quais parte
 aquela pessoa vai participar/ opção para enviar email ou mensagem diretamente para a pessoa com a parte ou partes que ela tera 
 em um range de semanas
+- Possibilita mudar fonte 
+- e img do documento midweek
 
 ---- 

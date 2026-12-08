@@ -1,5 +1,9 @@
 [
   {
+    "nomeetingDate": "13-19 de julho",
+    "posi": "12"
+  },
+  {
     "DETAILS": {
       "date": "6-12 de julho",
       "Cânticos": [
@@ -18,33 +22,97 @@
       "tico 49",
       "“Obedecer é melhor do que um sacrifício”"
     ],
-    "posi": {
-      "W": "6-12 de julho",
-      "M": "Julho–agosto"
-    }
+    "participants": [
+      "leop",
+      "opeksf",
+      "m",
+      "iodhn",
+      "ljknbw",
+      "puigwb",
+      "qçikuwg",
+      "qoysi",
+      "qiis",
+      ""
+    ],
+    "editableFields": [
+      "Comentários finais (3 min) | Cântico 123 e oração",
+      "leop",
+      "1. Jeová merece nossa obediência",
+      "opeksf",
+      "2. Joias espirituais",
+      "m",
+      "3. Leitura da Bíblia",
+      "iodhn",
+      "4. Iniciando conversas",
+      "ljknbw",
+      "5. Cultivando o interesse",
+      "puigwb",
+      "6. Discurso",
+      "qçikuwg",
+      "Cântico 49",
+      "7. “Obedecer é melhor do que um sacrifício”",
+      "qoysi",
+      "8. Estudo bíblico de congregação",
+      "qiis",
+      "Cântico 61 e oração | Comentários iniciais (1 min)",
+      ""
+    ],
+    "posi": "11"
   },
   {
     "DETAILS": {
-      "date": "13-19 de julho",
+      "date": "20-26 de julho",
       "Cânticos": [
-        "Cântico 34",
-        "Cântico 54",
-        "Cântico 22"
+        "Cântico 44",
+        "Cântico 38",
+        "Cântico 153"
       ]
     },
-    "TESOUROS DA PALAVRA DE DEUS": "Faz diferença em quem confiamos!",
+    "TESOUROS DA PALAVRA DE DEUS": "É possível se recuperar espiritualmente",
     "FAÇA SEU MELHOR NO MINISTÉRIO": [
       "Iniciando conversas",
       "Cultivando o interesse",
-      "Fazendo discípulos"
+      "Explicando suas crenças"
     ],
     "NOSSA VIDA CRISTÃ": [
-      "tico 54",
-      "Jovens, confiem nos conselhos da Bíblia"
+      "tico 38",
+      "Como se recuperar espiritualmente"
     ],
-    "posi": {
-      "W": "13-19 de julho",
-      "M": "Julho–agosto"
-    }
+    "participants": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "editableFields": [
+      "Comentários finais (3 min) | Cântico 44 e oração",
+      "",
+      "1. É possível se recuperar espiritualmente",
+      "",
+      "2. Joias espirituais",
+      "",
+      "3. Leitura da Bíblia",
+      "",
+      "4. Iniciando conversas",
+      "",
+      "5. Cultivando o interesse",
+      "",
+      "6. Explicando suas crenças",
+      "",
+      "Cântico 38",
+      "7. Como se recuperar espiritualmente",
+      "",
+      "8. Estudo bíblico de congregação",
+      "",
+      "Cântico 153 e oração | Comentários iniciais (1 min)",
+      ""
+    ],
+    "posi": "13"
   }
 ]

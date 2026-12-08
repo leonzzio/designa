@@ -42,6 +42,10 @@ function populateNameList(names, itemTemplate, nameList) {
     })
 }
 
+function updateNameCount(nameList, countOutput) {
+    countOutput.textContent = `${nameList.querySelectorAll(`li`).length} registros`
+}
+
 document.getElementById(`open-name-manager`).addEventListener(`click`, async () => {
     if (nameManagerDialog?.open || isLoadingNameManager) return
 
@@ -66,6 +70,7 @@ document.getElementById(`open-name-manager`).addEventListener(`click`, async () 
     const itemTemplate = document.querySelector(`template`)?.content
         .querySelector(`li.name-manager__item`)
     const nameList = dialog.querySelector(`.name-manager__list`)
+    const countOutput = dialog.querySelector(`.name-manager__count`)
     const addButton = dialog.querySelector(`.name-manager__add`)
     const searchInput = dialog.querySelector(`input[type="search"]`)
     if (!(searchInput instanceof HTMLInputElement)) {
@@ -73,6 +78,7 @@ document.getElementById(`open-name-manager`).addEventListener(`click`, async () 
     }
 
     if (names.length > 0) populateNameList(names, itemTemplate, nameList)
+    updateNameCount(nameList, countOutput)
 
     let searchQuery = ``
     const clearSearchHighlights = () => {
@@ -85,10 +91,8 @@ document.getElementById(`open-name-manager`).addEventListener(`click`, async () 
 
         let firstMatch = null
         nameList.querySelectorAll(`li.name-manager__item`).forEach(item => {
+  
             const editableName = item.querySelector(`div[role="textbox"]`)
-            if (!(editableName instanceof HTMLElement)) {
-                throw new Error(`Campo de nome não encontrado em um item do banco`)
-            }
 
             const value = normalizeNameSearchText(editableName.textContent ?? ``)
             if (value === query || value.startsWith(query)) {
@@ -119,6 +123,7 @@ document.getElementById(`open-name-manager`).addEventListener(`click`, async () 
         }
 
         nameList.append(item)
+        updateNameCount(nameList, countOutput)
         editableName.focus()
     }
 
@@ -136,6 +141,7 @@ document.getElementById(`open-name-manager`).addEventListener(`click`, async () 
         try {
             await window.Remove({where: `removeFromnames`, adress: name})
             item.remove()
+            updateNameCount(nameList, countOutput)
         } catch (error) {
             console.error(`Falha ao remover o nome:`, error)
         }
@@ -149,6 +155,7 @@ document.getElementById(`open-name-manager`).addEventListener(`click`, async () 
     })
     dialog.querySelector(`.name-manager__close`).addEventListener(`click`, () => {
         const names = collectNamesAndRemoveEmptyItems(nameList)
+        updateNameCount(nameList, countOutput)
         window.SaveState.names(names)
         dialog.close()
     })

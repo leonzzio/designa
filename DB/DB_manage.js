@@ -1,6 +1,6 @@
 import fs from 'node:fs';
  
-export function dbManage(requirement,value,read){
+export function dbManage(requirement,value,read,updateExisting){
 
     switch (requirement) {
 
@@ -11,10 +11,16 @@ export function dbManage(requirement,value,read){
             return WeekendState(value,read)
 
         case "midweekState":
-            return handleMidweekState(value,read)
+            return handleMidweekState(value,read,updateExisting)
 
         case "midweekStateRemove":
             return removeMidweekState(value)
+
+        case "midweekStateNoMeeting":
+            return saveNoMeetingDate(value)
+
+        case "midweekStateNoMeetingRemove":
+            return removeNoMeetingDate(value)
 
         case "removeFromnames":
             return removeName(value)
@@ -46,14 +52,38 @@ function WeekendState(state,read){
     fs.writeFileSync('DB/weekend_db/weekendState.json',JSON.stringify(state,null, 2),`utf-8`)
 }
 
-function handleMidweekState(content,read){
+function handleMidweekState(content,read,updateExisting = false){
 
     const midweekState = JSON.parse(fs.readFileSync(`DB/midweek_db/sheetContent.json`, `utf-8`))
 
     if(read) return midweekState
-    if (midweekState.some(item => item.DETAILS?.date === content.DETAILS.date)) return
-    midweekState.push(content)
-    
+
+    const date = content?.DETAILS?.date
+    if (typeof date !== `string` || !date.trim()) {
+        throw new TypeError(`Midweek content must contain a date.`)
+    }
+
+    const noMeetingIndex = midweekState.findIndex(item => item?.nomeetingDate === date)
+    const existingIndex = midweekState.findIndex(item => item?.DETAILS?.date === date)
+    if (noMeetingIndex !== -1) {
+        if (existingIndex !== -1) {
+            midweekState[existingIndex] = content
+        } else {
+            midweekState[noMeetingIndex] = content
+        }
+
+        for (let index = midweekState.length - 1; index >= 0; index -= 1) {
+            if (midweekState[index]?.nomeetingDate === date) {
+                midweekState.splice(index, 1)
+            }
+        }
+    } else if (existingIndex !== -1) {
+        if (!updateExisting) return
+        midweekState[existingIndex] = content
+    } else {
+        midweekState.push(content)
+    }
+
     fs.writeFileSync(`DB/midweek_db/sheetContent.json`, JSON.stringify(midweekState, null, 2), `utf-8`)
 }
 
@@ -66,6 +96,64 @@ function removeMidweekState(date){
     fs.writeFileSync(filePath, JSON.stringify(updatedState, null, 2), `utf-8`)
     
 }
+
+function saveNoMeetingDate(value){
+
+    const date = typeof value === `string` ? value : value?.date
+    if (typeof date !== `string` || !date.trim()) {
+        throw new TypeError(`The no-meeting date must be a non-empty string.`)
+    }
+
+    const position = typeof value === `object` ? value.posi : undefined
+    const noMeeting = { nomeetingDate: date }
+    if ((typeof position === `string` || typeof position === `number`)
+        && String(position).trim()
+        && Number.isFinite(Number(position))) {
+        noMeeting.posi = String(position)
+    }
+
+    const filePath = `DB/midweek_db/sheetContent.json`
+    const midweekState = JSON.parse(fs.readFileSync(filePath, `utf-8`))
+    if (!Array.isArray(midweekState)) {
+        throw new TypeError(`The midweek database must contain an array.`)
+    }
+
+    if (midweekState.some(item => item?.nomeetingDate === date)) {
+        return false
+    }
+
+    const existingIndex = midweekState.findIndex(item => item?.DETAILS?.date === date)
+    if (existingIndex === -1) {
+        midweekState.push(noMeeting)
+    } else {
+        midweekState.splice(existingIndex, 1, noMeeting)
+    }
+
+    fs.writeFileSync(filePath, JSON.stringify(midweekState, null, 2), `utf-8`)
+    return true
+}
+
+function removeNoMeetingDate(date){
+
+    if (typeof date !== `string` || !date.trim()) {
+        throw new TypeError(`The no-meeting date must be a non-empty string.`)
+    }
+
+    const filePath = `DB/midweek_db/sheetContent.json`
+    const midweekState = JSON.parse(fs.readFileSync(filePath, `utf-8`))
+    if (!Array.isArray(midweekState)) {
+        throw new TypeError(`The midweek database must contain an array.`)
+    }
+
+    const updatedState = midweekState.filter(item => item?.nomeetingDate !== date)
+    if (updatedState.length === midweekState.length) {
+        return false
+    }
+
+    fs.writeFileSync(filePath, JSON.stringify(updatedState, null, 2), `utf-8`)
+    return true
+}
+
 
 function ArrayImg(images,read){
     const filePath = 'DB/weekend_db/arrayImg.json'
@@ -98,9 +186,6 @@ function saveNames(names,read) {
 }
 
 function removeName(name) {
-    if (typeof name !== `string`) {
-        throw new TypeError(`Name to remove must be a string`)
-    }
 
     const filePath = `DB/midweek_db/namesDb.json`
     const savedNames = JSON.parse(fs.readFileSync(filePath, `utf-8`))
@@ -113,4 +198,4 @@ function removeName(name) {
     return updatedNames
 }
 
-// Descubra pq a requisição não ta chegando aqui
+ 

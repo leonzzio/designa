@@ -61,4 +61,8 @@ export function AdvanceMonth(month){
 
 }
 
+document.addEventListener(`keydown`, event => {
+    if (!event.ctrlKey || event.key.toLowerCase() !== `r`) return
+    event.preventDefault() 
+})
 

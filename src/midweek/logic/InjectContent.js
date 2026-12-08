@@ -3,7 +3,7 @@ import { saveContent_DB } from "./db_mamageLocal.js";
 let sheetTemplate = null
 let startIndex_life = null
 
-export function InjectingsCTR(content,addres){
+export function InjectingsCTR(content, addres, posiDb, persist = true){
  
     const articleTemplate = document.querySelector(`template`)
     ?.content.querySelector(`article.content-midweek`)
@@ -14,11 +14,70 @@ export function InjectingsCTR(content,addres){
     treasures(content)
     ministry(content)
     life(content)
+ 
+    const currentSheet = sheetTemplate
+    setposition(addres, currentSheet, posiDb)
+    injectInorder(undefined, currentSheet)
+    restoreParticipants(content, currentSheet)
+    restoreEditableFields(content, currentSheet)
 
-    setposition(addres)
-    injectInorder()
+    currentSheet.addEventListener(`focusout`, event => {
+        if (!(event.target instanceof Element) || !event.target.closest(`div[contenteditable="true"]`)) return
 
-    saveContent_DB(content,addres)
+        const savedContent = saveContent_DB(content, currentSheet)
+         
+    })
+
+    if (persist) {
+        saveContent_DB(content, currentSheet, false)
+    }
+}
+
+export function InjectNoMeeting(date, posiDb){
+    if (typeof date !== `string` || !date.trim()) {
+        throw new TypeError(`A no-meeting notice must have a date.`)
+    }
+
+    const articleTemplate = document.querySelector(`template`)
+        ?.content.querySelector(`article.content-midweek.nomeet`)
+    const noticeArticle = articleTemplate?.cloneNode(true)
+    const noticeDate = noticeArticle?.querySelector(`.nomeet__dates`)
+    if (!noticeArticle || !noticeDate) {
+        throw new Error(`The no-meeting notice template is incomplete.`)
+    }
+
+    noticeDate.textContent = date
+    const position = (typeof posiDb === `string` || typeof posiDb === `number`)
+        && String(posiDb).trim() !== ``
+        && Number.isFinite(Number(posiDb))
+        ? Number(posiDb)
+        : undefined
+    if (position !== undefined) {
+        noticeArticle.dataset.position = String(position)
+    }
+
+    injectInorder(position, noticeArticle)
+    return noticeArticle
+}
+
+function restoreParticipants(content, article) {
+ 
+    if (!Array.isArray(content.participants)) return
+
+    article.querySelectorAll(`div[role="textbox"]`).forEach((textbox, index) => {
+        textbox.textContent = content.participants[index] ?? ``
+    })
+
+}
+
+function restoreEditableFields(content, article) {
+
+    if (!Array.isArray(content.editableFields)) return
+
+    article.querySelectorAll(`div[contenteditable="true"]`).forEach((field, index) => {
+        const value = content.editableFields[index]
+        if (typeof value === `string`) field.textContent = value
+    })
 }
 
 function Details(content){
@@ -95,14 +154,19 @@ function life(content){
     insertAfter.after(line)
 }
 
-function setposition(addres){
+export function setposition(addres, targetSheet = sheetTemplate, posiDb){
+
+    if (posiDb) {
+        targetSheet.setAttribute(`data-position`, String(posiDb))
+        return
+    }
   
     const months = Array.from(
         document.querySelectorAll(`div.months > .Dateoption`),
         option => option.textContent.trim()
     )
     const weeks = Array.from(
-        document.querySelectorAll(`div.weeks > .Dateoption`),
+        document.querySelectorAll(`div.weeks .Dateoption`),
         option => option.textContent.trim()
     )
 
@@ -121,34 +185,33 @@ function setposition(addres){
             break
         }
     }
-    sheetTemplate.setAttribute(`data-position`, `${monthNumber}${weekNumber}`)
- 
+
+    const position = `${monthNumber}${weekNumber}`
+    if (typeof targetSheet?.setAttribute === `function`) {
+        targetSheet.setAttribute(`data-position`, position)
+    }
+    return position
 }
 
+export function injectInorder(nomeet, targetSheet = sheetTemplate){
 
-function injectInorder(){
-   
     const main = document.querySelector(`main`)
-    const sheetPosition = Number(sheetTemplate.dataset.position)
-    let inserted = false
-
-    for (const article of main.querySelectorAll(`article`)) {
-        const articlePosition = Number(article.dataset.position)
-
-        if (articlePosition > sheetPosition) {
-            main.insertBefore(sheetTemplate, article)
-            inserted = true
-            break
-        }
+    if (!main || !targetSheet) {
+        throw new Error(`The sheet cannot be inserted without a main element and a target sheet.`)
     }
 
-    if (!inserted) {
-        main.appendChild(sheetTemplate)
-    }
+    const position = Number(nomeet ?? targetSheet.dataset.position)
+    const nextSheet = Number.isFinite(position)
+        ? Array.from(main.querySelectorAll(`article`))
+            .find(article => Number(article.dataset.position) > position)
+        : null
+    main.insertBefore(targetSheet, nextSheet ?? null)
 
-    sheetTemplate.tabIndex = -1
-    sheetTemplate.scrollIntoView({behavior: `smooth`, block: `center`})
-    sheetTemplate.focus({preventScroll: true})
+
+    targetSheet.tabIndex = -1
+    targetSheet.scrollIntoView({behavior: `smooth`, block: `center`})
+    targetSheet.focus({preventScroll: true})
 }
 
    
+// a parte no front etá completa, agora vc deve fazer a sicronização no DB 

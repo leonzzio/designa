@@ -28,3 +28,9 @@ document.getElementById(`options`).addEventListener(`click`, async (e)=>{
 
     await window.adress.switch(destination)
 })
+
+
+document.addEventListener(`keydown`, event => {
+    if (!event.ctrlKey || event.key.toLowerCase() !== `r`) return
+    event.preventDefault() 
+})

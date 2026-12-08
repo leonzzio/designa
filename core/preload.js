@@ -16,9 +16,11 @@ contextBridge.exposeInMainWorld(`SaveState`,{
         ipcRenderer.send(`SaveState`, {local:"weekendState", data:state})
     },
 
-    midweek:(state) =>{
-        ipcRenderer.send(`SaveState`, {local:"midweekState", data:state})
+    midweek:(state, updateExisting = false) =>{
+        ipcRenderer.send(`SaveState`, {local:"midweekState", data:state, updateExisting})
     },
+
+    noMeeting:(date, position) => ipcRenderer.invoke(`midweek:no-meeting`, date, position),
 
     arrayImg:(images) =>{
         ipcRenderer.send(`SaveState`, {local:"arrayImg", data:images})
@@ -32,6 +34,10 @@ contextBridge.exposeInMainWorld(`SaveState`,{
 
 contextBridge.exposeInMainWorld(`Remove`, data =>
     ipcRenderer.invoke(`RemoveFromstate`, data)
+)
+
+contextBridge.exposeInMainWorld(`RemoveNoMeeting`, date =>
+    ipcRenderer.invoke(`midweek:no-meeting-remove`, date)
 )
 
 // faça esse dois apontarem para o mesmo lugar

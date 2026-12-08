@@ -2,15 +2,18 @@ let names = []
 let matchingNames = []
 let activeTarget = null
 let activeSuggestionsBar = null
-let searchText = ``
+let actualText = ``
+let actualTextStart = 0
+let actualTextEnd = 0
 
-function findMatchingNames(value) {
-    const query = normalizeSearchValue(value)
-    matchingNames = query
-        ? names.filter(name => normalizeSearchValue(name).startsWith(query)).slice(0, 4)
-        : []
-    renderMatchingNames()
-}
+document.addEventListener(`DOMContentLoaded`, async () => {
+    try {
+        names = await window.search.names()
+        findMatchingNames()
+    } catch (error) {
+        console.error(`Falha ao carregar os nomes:`, error)
+    }
+})
 
 function normalizeSearchValue(value) {
     return value
@@ -21,42 +24,26 @@ function normalizeSearchValue(value) {
         .trim()
 }
 
-function updateSearchText(event) {
-    if (event.inputType === `deleteContentBackward`) {
-        searchText = Array.from(searchText).slice(0, -1).join(``)
-        return
+function findMatchingNames() {
+    const query = normalizeSearchValue(actualText)
+    if (!query) {
+        matchingNames = []
+    } else {
+        const startsWithMatches = names.filter(name => normalizeSearchValue(name).startsWith(query))
+
+        if (startsWithMatches.length > 0) {
+            matchingNames = startsWithMatches
+        } else {
+            const containsMatches = names.filter(name => normalizeSearchValue(name).includes(query))
+            matchingNames = containsMatches
+        }
     }
 
-    if (
-        typeof event.inputType !== `string`
-        || !event.inputType.startsWith(`insert`)
-        || typeof event.data !== `string`
-    ) {
-        searchText = ``
-        return
-    }
-
-    if (searchText) {
-        searchText += event.data
-        return
-    }
-
-    const firstSearchCharacter = getFirstSearchCharacterIndex(event.data)
-    if (firstSearchCharacter !== -1) {
-        searchText = event.data.slice(firstSearchCharacter)
-    }
-}
-
-function getFirstSearchCharacterIndex(value) {
-    let index = 0
-    for (const character of value) {
-        if (normalizeSearchValue(character)) return index
-        index += character.length
-    }
-    return -1
+    renderMatchingNames()
 }
 
 function renderMatchingNames() {
+    if (!activeTarget || !activeSuggestionsBar) return
 
     const suggestions = matchingNames.map(name => {
         const suggestion = document.createElement(`div`)
@@ -67,19 +54,154 @@ function renderMatchingNames() {
     })
 
     activeSuggestionsBar.replaceChildren(...suggestions)
-    if (suggestions.length === 0) {
+    activeSuggestionsBar.hidden = suggestions.length === 0
+
+    if (suggestions.length > 0) positionSuggestionsBar()
+}
+
+function hideSuggestions() {
+    if (activeSuggestionsBar) {
+        activeSuggestionsBar.replaceChildren()
         activeSuggestionsBar.hidden = true
+    }
+
+    matchingNames = []
+    actualText = ``
+    actualTextStart = 0
+    actualTextEnd = 0
+    activeTarget = null
+    activeSuggestionsBar = null
+}
+
+function placeCaretAtEnd(target) {
+    const selection = window.getSelection()
+    if (!selection) return
+
+    const range = document.createRange()
+    range.selectNodeContents(target)
+    range.collapse(false)
+    selection.removeAllRanges()
+    selection.addRange(range)
+}
+
+function placeCaretAtTextOffset(target, offset) {
+    const selection = window.getSelection()
+    if (!selection) return
+
+    const range = document.createRange()
+    const textNode = target.firstChild
+    if (textNode instanceof Text) {
+        range.setStart(textNode, Math.min(offset, textNode.length))
+        range.collapse(true)
+    } else {
+        range.selectNodeContents(target)
+        range.collapse(false)
+    }
+
+    selection.removeAllRanges()
+    selection.addRange(range)
+}
+
+document.addEventListener(`input`, event => {
+    const target = event.target
+    if (!(target instanceof HTMLElement) || !target.matches(`div[contenteditable="true"][role="textbox"]`)) return
+
+    const article = target.closest(`article.content-midweek`)
+    const suggestionsBar = article?.querySelector(`.autocomplete-suggestions`)
+
+    activeTarget = target
+    activeSuggestionsBar = suggestionsBar
+
+    const selection = window.getSelection()
+    const anchorNode = selection?.anchorNode
+
+    if (
+        !selection
+        || !selection.isCollapsed
+        || !anchorNode
+        || !target.contains(anchorNode)
+    ) {
+        actualText = ``
+        actualTextStart = 0
+        actualTextEnd = 0
+        findMatchingNames()
         return
     }
 
-    activeSuggestionsBar.hidden = false
-    positionSuggestionsBar()
-}
+    const range = document.createRange()
+    range.selectNodeContents(target)
+    range.setEnd(anchorNode, selection.anchorOffset)
+    const text = target.textContent ?? ``
+    const caretOffset = range.toString().length
 
+    let start = caretOffset
+    while (start > 0 && !/\s/u.test(text[start - 1])) start--
+
+    let end = caretOffset
+    while (end < text.length && !/\s/u.test(text[end])) end++
+
+    actualTextStart = start
+    actualTextEnd = end
+    actualText = text.slice(actualTextStart, actualTextEnd)
+    findMatchingNames()
+})
+
+document.addEventListener(`keydown`, event => {
+    if (event.key !== `Tab` || event.shiftKey) return
+
+    const target = event.target
+    if (!(target instanceof HTMLElement) || !target.matches(`div[contenteditable="true"][role="textbox"]`)) return
+
+    const textboxes = [...document.querySelectorAll(`div[contenteditable="true"][role="textbox"]`)]
+    const currentIndex = textboxes.indexOf(target)
+    const nextTarget = textboxes[currentIndex + 1]
+    if (!nextTarget) return
+
+    event.preventDefault()
+    nextTarget.focus()
+    placeCaretAtEnd(nextTarget)
+})
+
+document.addEventListener(`keydown`, event => {
+    if (event.key !== `Enter` || event.isComposing || event.shiftKey) return
+
+    const target = event.target
+    if (
+        !(target instanceof HTMLElement)
+        || target !== activeTarget
+        || !activeSuggestionsBar
+        || activeSuggestionsBar.hidden
+        || matchingNames.length === 0
+    ) return
+
+    const currentText = target.textContent ?? ``
+    if (currentText.slice(actualTextStart, actualTextEnd) !== actualText) return
+
+    const selection = window.getSelection()
+    const anchorNode = selection?.anchorNode
+    if (!selection || !selection.isCollapsed || !anchorNode || !target.contains(anchorNode)) return
+
+    const caretRange = document.createRange()
+    caretRange.selectNodeContents(target)
+    caretRange.setEnd(anchorNode, selection.anchorOffset)
+    const caretOffset = caretRange.toString().length
+    if (caretOffset < actualTextStart || caretOffset > actualTextEnd) return
+
+    event.preventDefault()
+    const selectedName = matchingNames[0]
+    target.textContent = `${currentText.slice(0, actualTextStart)}${selectedName}${currentText.slice(actualTextEnd)}`
+    placeCaretAtTextOffset(target, actualTextStart + selectedName.length)
+    hideSuggestions()
+})
+
+document.addEventListener(`focusout`, event => {
+    if (event.target === activeTarget) hideSuggestions()
+})
+
+// POSITION
 function positionSuggestionsBar() {
- 
     const article = activeTarget.closest(`article.content-midweek`)
-  
+
     const targetRect = activeTarget.getBoundingClientRect()
     const articleRect = article.getBoundingClientRect()
     const gap = 4
@@ -107,148 +229,5 @@ function positionSuggestionsBar() {
     activeSuggestionsBar.style.top = `${topInViewport - articleRect.top - article.clientTop}px`
     activeSuggestionsBar.style.width = `${targetRect.width}px`
 }
-
-document.addEventListener(`DOMContentLoaded`, async () => {
-    try {
-        names = await window.search.names()
-    } catch (error) {
-        console.error(`Falha ao carregar os nomes:`, error)
-    }
-})
-
-document.addEventListener(`input`, event => {
-    const target = event.target
-    if (!(target instanceof HTMLElement) || !target.matches(`div[contenteditable="true"][role="textbox"]`)) return
-
-    const article = target.closest(`article.content-midweek`)
-    const suggestionsBar = article?.querySelector(`.autocomplete-suggestions`)
-    if (!(suggestionsBar instanceof HTMLElement)) {
-        throw new Error(`Barra de sugestões não encontrada no artigo ativo`)
-    }
-
-    if (activeSuggestionsBar && activeSuggestionsBar !== suggestionsBar) {
-        activeSuggestionsBar.hidden = true
-    }
-
-    if (target !== activeTarget) searchText = ``
-    activeTarget = target
-    activeSuggestionsBar = suggestionsBar
-    updateSearchText(event)
-    findMatchingNames(searchText)
-})
-
-document.addEventListener(`keydown`, event => {
-    if (event.key !== `Enter`) return
-
-    const target = event.target
-    if (
-        !(target instanceof HTMLElement)
-        || !target.matches(`div[contenteditable="true"][role="textbox"]`)
-        || target !== document.activeElement
-        || target !== activeTarget
-        || !activeSuggestionsBar
-        || activeSuggestionsBar.hidden
-        || matchingNames.length === 0
-        || !searchText
-    ) return
-
-    const caretOffset = getCaretOffset(target)
-    if (caretOffset === null || caretOffset < searchText.length) return
-
-    const currentText = target.textContent ?? ``
-    const replacementStart = caretOffset - searchText.length
-    if (currentText.slice(replacementStart, caretOffset) !== searchText) return
-
-    event.preventDefault()
-    const selectedName = matchingNames[0]
-    target.textContent = `${currentText.slice(0, replacementStart)}${selectedName}${currentText.slice(caretOffset)}`
-    placeCaretAt(target, replacementStart + selectedName.length)
-
-    clearSuggestions()
-})
-
-function getCaretOffset(target) {
-    const selection = window.getSelection()
-    if (
-        !selection
-        || !selection.isCollapsed
-        || !selection.anchorNode
-        || !target.contains(selection.anchorNode)
-    ) return null
-
-    const range = document.createRange()
-    range.selectNodeContents(target)
-    range.setEnd(selection.anchorNode, selection.anchorOffset)
-    return range.toString().length
-}
-
-function placeCaretAt(target, offset) {
-    const selection = window.getSelection()
-    if (!selection) return
-
-    const range = document.createRange()
-    const textNode = target.firstChild
-    if (textNode instanceof Text) {
-        range.setStart(textNode, Math.min(offset, textNode.length))
-        range.collapse(true)
-    } else {
-        range.selectNodeContents(target)
-        range.collapse(false)
-    }
-
-    selection.removeAllRanges()
-    selection.addRange(range)
-}
-
-function clearSuggestions() {
-    if (activeSuggestionsBar) {
-        activeSuggestionsBar.replaceChildren()
-        activeSuggestionsBar.hidden = true
-    }
-
-    matchingNames = []
-    searchText = ``
-    activeTarget = null
-    activeSuggestionsBar = null
-}
-
-document.addEventListener(`keydown`, event => {
-    if (event.key !== `Tab`) return
-
-    const target = event.target instanceof Element
-        ? event.target.closest(`div[contenteditable="true"][role="textbox"]`)
-        : null
-    if (!(target instanceof HTMLElement) || target !== document.activeElement) return
-
-    const textboxes = [...document.querySelectorAll(`div[contenteditable="true"][role="textbox"]`)]
-    const currentIndex = textboxes.indexOf(target)
-    if (currentIndex === -1) return
-
-    if (event.shiftKey) {
-        clearSuggestions()
-        return
-    }
-
-    const nextTextbox = textboxes[currentIndex + 1]
-    clearSuggestions()
-    if (!nextTextbox) return
-
-    event.preventDefault()
-    nextTextbox.focus()
-    placeCaretAt(nextTextbox, (nextTextbox.textContent ?? ``).length)
-})
-
-document.addEventListener(`click`, event => {
-    if (activeSuggestionsBar && event.target instanceof Node && activeSuggestionsBar.contains(event.target)) return
-
-    clearSuggestions()
-})
-
-function updateSuggestionsPosition() {
-    if (activeSuggestionsBar && !activeSuggestionsBar.hidden) {
-        positionSuggestionsBar()
-    }
-}
-
-window.addEventListener(`resize`, updateSuggestionsPosition)
-window.addEventListener(`scroll`, updateSuggestionsPosition, true)
+// -----------------------------------------------------------------
+ 
