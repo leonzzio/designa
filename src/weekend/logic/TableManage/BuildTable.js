@@ -30,6 +30,7 @@ function creatLines(){
     
         const td = document.createElement(`td`)
         td.contentEditable = true;
+        td.spellcheck = false;
         tr.appendChild(td)
     }
     return tr

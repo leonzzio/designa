@@ -13,21 +13,21 @@ contextBridge.exposeInMainWorld(`adress`,{
 contextBridge.exposeInMainWorld(`SaveState`,{
 
     weekend:(state) =>{
-        ipcRenderer.send(`SaveState`, {local:"weekendState", data:state})
+        return ipcRenderer.invoke(`SaveState`, {local:"weekendState", data:state})
     },
 
     midweek:(state, updateExisting = false) =>{
-        ipcRenderer.send(`SaveState`, {local:"midweekState", data:state, updateExisting})
+        return ipcRenderer.invoke(`SaveState`, {local:"midweekState", data:state, updateExisting})
     },
 
     noMeeting:(date, position) => ipcRenderer.invoke(`midweek:no-meeting`, date, position),
 
     arrayImg:(images) =>{
-        ipcRenderer.send(`SaveState`, {local:"arrayImg", data:images})
+        return ipcRenderer.invoke(`SaveState`, {local:"arrayImg", data:images})
     },
 
     names:(names) =>{
-        ipcRenderer.send(`SaveState`, {local:"names", data:names})
+        return ipcRenderer.invoke(`SaveState`, {local:"names", data:names})
     },
 
 })

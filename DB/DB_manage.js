@@ -1,4 +1,36 @@
 import fs from 'node:fs';
+import path from 'node:path';
+
+function atomicWriteJson(filePath, value){
+    fs.mkdirSync(path.dirname(filePath), { recursive:true })
+    const temporaryPath = `${filePath}.${process.pid}.${Date.now()}.tmp`
+
+    try {
+        fs.writeFileSync(temporaryPath, JSON.stringify(value, null, 2), `utf-8`)
+        fs.renameSync(temporaryPath, filePath)
+    } catch (error) {
+        if(fs.existsSync(temporaryPath)) fs.unlinkSync(temporaryPath)
+        throw error
+    }
+}
+
+function readJsonArray(filePath){
+    if(!fs.existsSync(filePath) || fs.readFileSync(filePath, `utf-8`).trim() === ``){
+        atomicWriteJson(filePath, [])
+        return `[]`
+    }
+
+    const raw = fs.readFileSync(filePath, `utf-8`)
+    try {
+        const value = JSON.parse(raw)
+        if(!Array.isArray(value)) throw new TypeError(`${filePath} must contain an array`)
+        return raw
+    } catch (error) {
+        console.error(`Invalid JSON database ${filePath}:`, error)
+        atomicWriteJson(filePath, [])
+        return `[]`
+    }
+}
  
 export function dbManage(requirement,value,read,updateExisting){
 
@@ -48,8 +80,11 @@ function getTheme(locator){
 
 //  dava pra ser uma função so, mas sabe como é ne....
 function WeekendState(state,read){
-    if(read) return fs.readFileSync('DB/weekend_db/weekendState.json',`utf-8`)
-    fs.writeFileSync('DB/weekend_db/weekendState.json',JSON.stringify(state,null, 2),`utf-8`)
+    const filePath = `DB/weekend_db/weekendState.json`
+    if(read) return readJsonArray(filePath)
+    if(!Array.isArray(state)) throw new TypeError(`The weekend database must contain an array`)
+    atomicWriteJson(filePath, state)
+    return true
 }
 
 function handleMidweekState(content,read,updateExisting = false){
@@ -157,24 +192,22 @@ function removeNoMeetingDate(date){
 
 function ArrayImg(images,read){
     const filePath = 'DB/weekend_db/arrayImg.json'
-    if(read){
-        if(!fs.existsSync(filePath) || fs.readFileSync(filePath,`utf-8`).trim() === ``){
-            fs.writeFileSync(filePath,`[]`,`utf-8`)
-        }
-        return fs.readFileSync(filePath,`utf-8`)
+    if(read) return readJsonArray(filePath)
+
+    if(
+        !Array.isArray(images)
+        || images.some(image =>
+            !image
+            || typeof image.img !== `string`
+            || image.img.trim() === ``
+            || !Number.isInteger(image.index)
+            || image.index < 0
+        )
+    ){
+        throw new TypeError(`Image references must contain an img string and a non-negative integer index`)
     }
-
-    // if(!Array.isArray(images) || images.some(image =>
-    //     !image
-    //     || typeof image.img !== `string`
-    //     || image.img.trim() === ``
-    //     || !Number.isInteger(image.index)
-    //     || image.index < 0
-    // )){
-    //     throw new TypeError(`Image references must contain an img string and a non-negative integer index`)
-    // }
-
-    fs.writeFileSync(filePath,JSON.stringify(images,null, 2),`utf-8`)
+    atomicWriteJson(filePath, images)
+    return true
 }
 
 function saveNames(names,read) {

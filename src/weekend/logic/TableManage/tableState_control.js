@@ -88,11 +88,16 @@ function updateSlot(td,info){
 function ChangeDisplay_State(tr,info){
 
     const locator = buildLocator(tr)
+    if(locator.id === -1) return
 
     const id = locator.id
     const Tr = `TR${locator.trI}`
 
     TablesState[id][Tr].display = info;
+    if(!info){
+        TablesState[id][Tr].td1 = ``
+        TablesState[id][Tr].td2 = ``
+    }
     saveOnDB();
 }
 
@@ -133,12 +138,18 @@ function StateInfos(info){
 
 // --------------------------------------
 
-function saveOnDB(){
-    window.SaveState.weekend(TablesState)
-    saveImageReferences()
+async function saveOnDB(){
+    try {
+        await Promise.all([
+            window.SaveState.weekend(TablesState),
+            saveImageReferences()
+        ])
+    } catch (error) {
+        console.error(`Falha ao salvar o estado do fim de semana:`, error)
+    }
 }
 
-function saveImageReferences(){
+async function saveImageReferences(){
     const imageReferences = [...document.querySelectorAll(`div.a4 img`)]
         .filter(image => !image.closest(`.sheet_actions`))
         .map(image => {
@@ -150,7 +161,7 @@ function saveImageReferences(){
         })
         .filter(image => image.img !== null && image.img.trim() !== ``)
 
-    window.SaveState.arrayImg(imageReferences)
+    await window.SaveState.arrayImg(imageReferences)
 }
 // --------------------------------------
 

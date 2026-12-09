@@ -4,6 +4,15 @@
 }
 
 @media print {
+    body,
+    body * {
+        color: #000 !important;
+    }
+
+    .content-midweek__section-heading h2 {
+        color: var(--section-color) !important;
+    }
+
     html,
     body {
         width: auto;
@@ -15,6 +24,7 @@
 
     .app-sidebar,
     .midweek-sidebar,
+    .empty-state,
     .content-midweek__close,
     .autocomplete-suggestions {
         display: none !important;

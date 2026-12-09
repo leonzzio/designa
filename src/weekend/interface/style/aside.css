@@ -22,8 +22,8 @@ aside {
     overflow-x: visible;
     overflow-y: auto;
     background-color: #f7f9fc;
-    color: #172b4d;
-    font-family: Arial, Helvetica, sans-serif;
+    color: #304d78;
+    font-family: Arial, sans-serif;
     -webkit-user-select: none;
     user-select: none;
 }
@@ -35,7 +35,7 @@ aside * {
 
 aside h2 {
     margin: 5px 48px 4px 0;
-    color: #172b4d;
+    color: #304d78;
     font-size: 27px;
     font-weight: 700;
     line-height: 1.2;
@@ -43,7 +43,7 @@ aside h2 {
 
 .aside-subtitle {
     margin: 0;
-    color: #647797;
+    color: #687b94;
     font-size: 14px;
     line-height: 1.45;
 }
@@ -68,7 +68,7 @@ aside fieldset {
 
 aside legend,
 aside .month-card > label {
-    color: #172b4d;
+    color: #304d78;
     font-size: 16px;
     font-weight: 700;
 }
@@ -110,7 +110,7 @@ aside fieldset > label {
     border: 1px solid #e1e8f0;
     border-radius: 11px;
     background-color: #ffffff;
-    color: #647797;
+    color: #687b94;
     font-size: 13px;
     cursor: pointer;
     transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
@@ -157,7 +157,7 @@ aside select {
     border: 1px solid #e1e8f0;
     border-radius: 10px;
     background-color: #ffffff;
-    color: #172b4d;
+    color: #304d78;
     font-size: 13.5px;
     cursor: pointer;
 }
@@ -208,7 +208,7 @@ aside button:active {
 
 .tool-panel h3 {
     margin: 0 0 10px;
-    color: #172b4d;
+    color: #304d78;
     font-size: 17px;
     font-weight: 700;
     line-height: 1.2;

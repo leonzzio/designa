@@ -22,10 +22,32 @@ export function handleKeydown(value,spot){
 // ---------------------------
 
 function handleValue(spot){
- 
-    const content = spot.innerText
-    if(Number(content)) return FindTheme(Number(content),spot)
-    TablesState_tools.updateSlot(spot,content)      
+    if(!spot?.closest) return
+
+    const content = spot.innerText.trim()
+
+    if(isThemeColumn(spot)){
+        if(/^\d+$/.test(content)){
+            const themeNumber = Number(content)
+            if(themeNumber > 0) return FindTheme(themeNumber,spot)
+        }
+    }
+
+    TablesState_tools.updateSlot(spot,content)
+}
+
+// ---------------------------
+
+export function isThemeColumn(cell){
+    const table = cell?.closest?.(`table`)
+    if(!table) return false
+
+    const headers = [...table.querySelectorAll(`thead th`)]
+    const themeIndex = headers.findIndex(header =>
+        header.textContent.trim().toLocaleLowerCase(`pt-BR`) === `tema`
+    )
+
+    return themeIndex !== -1 && cell.cellIndex === themeIndex
 }
 
 // ---------------------------

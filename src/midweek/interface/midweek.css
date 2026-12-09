@@ -13,7 +13,43 @@ body {
     margin: 0;
     background: #f5f7fb;
     color: #26364c;
-    font-family: "Segoe UI", Arial, sans-serif;
+    font-family: Arial, sans-serif;
+}
+
+main {
+    --midweek-side-rail: clamp(240px, 24vw, 300px);
+    position: relative;
+    min-height: 100vh;
+}
+
+main > .empty-state {
+    position: absolute;
+    inset: 0 0 0 calc(var(--app-sidebar-width) + var(--midweek-side-rail));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 24px;
+    pointer-events: none;
+}
+
+main:has(> article.content-midweek) > .empty-state {
+    display: none;
+}
+
+.empty-state p {
+    box-sizing: border-box;
+    max-width: min(480px, 100%);
+    margin: 0;
+    padding: 24px 32px;
+    border: 1px solid #dce4ef;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 0 24px rgba(15, 31, 55, 0.24);
+    color: #26364c;
+    font-size: 18px;
+    line-height: 1.5;
+    text-align: center;
 }
 
 button {
@@ -32,7 +68,7 @@ img {
     align-items: center;
     justify-content: center;
     background: #fff;
-    color: #111;
+    color: #000;
     text-align: center;
 }
 
@@ -44,7 +80,7 @@ img {
 .nomeet__title,
 .nomeet__dates {
     margin: 0;
-    color: #111;
+    color: #000;
     line-height: 1.3;
 }
 
@@ -75,7 +111,7 @@ img {
 /* section titles */
 .header,
 .tools-section h3 {
-    color: #172b4d;
+    color: #304d78;
     font-weight: 700;
     line-height: 1.2;
 }
@@ -259,6 +295,10 @@ img {
 }
 
 @media (max-width: 600px) {
+    main {
+        --midweek-side-rail: clamp(200px, 65vw, 240px);
+    }
+
     .midweek-sidebar {
         width: clamp(200px, 65vw, 240px);
     }

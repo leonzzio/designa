@@ -24,7 +24,7 @@ body {
     margin: 0;
     background: var(--color-background);
     color: var(--color-text);
-    font-family: "Segoe UI", Arial, sans-serif;
+    font-family: Arial, sans-serif;
 }
 
 button,
@@ -69,15 +69,39 @@ select {
 /* ===== Texto da mensagem bíblica ===== */
 
 .message-copy {
+    width: fit-content;
+    max-width: 100%;
     padding-left: 22px;
     border-left: 1px solid #c5d4e9;
 }
 
-.message-copy p {
+.message-copy p,
+.message-copy input {
     margin: 0 0 8px;
     color: var(--color-primary-dark);
     font-size: clamp(18px, 2vw, 23px);
     line-height: 1.4;
+}
+
+.message-copy input {
+    max-width: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    border-radius: 2px;
+    background: transparent;
+    font-family: inherit;
+    field-sizing: content;
+}
+
+.message-copy input:focus {
+    outline: 1px solid rgb(0 0 0 / 22%);
+    outline-offset: 2px;
+}
+
+.message-copy input::placeholder {
+    color: inherit;
+    opacity: 0.65;
 }
 
 .message-copy cite {

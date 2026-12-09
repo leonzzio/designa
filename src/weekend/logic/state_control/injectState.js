@@ -93,7 +93,9 @@ function tuneDisplay(table,lines,ctr){
     for(let e = 0; e < ctr.length; e++){
 
         if(lines[ctr[e]].display) continue;
-        const tr = table.querySelectorAll(`tr`)[e + 1]
+        const rowNumber = Number(ctr[e].replace(`TR`, ``))
+        const tr = table.querySelectorAll(`tbody tr`)[rowNumber - 1]
+        if(!tr) continue
         tr.style.display = `none`
 
     }
@@ -101,17 +103,13 @@ function tuneDisplay(table,lines,ctr){
 
 function addInfos(table,lines){
 
-    const tr = [...table.querySelectorAll(`tbody tr`)].filter( e => e.style.display != "none")
-    const lineInfo = Object.keys(lines)
+    for(const [lineKey, local] of Object.entries(lines)){
+        const rowNumber = Number(lineKey.replace(`TR`, ``))
+        const tr = table.querySelectorAll(`tbody tr`)[rowNumber - 1]
+        if(!tr) continue
 
-    tr.forEach((e,i) =>{
-
-        const td = [...e.querySelectorAll(`td`)]
-        const local = lines[lineInfo[i]]
-
-        if(local.display){
-            td[1].innerText = local.td1
-            td[2].innerText = local.td2
-        }
-    })
+        const td = [...tr.querySelectorAll(`td`)]
+        td[1].innerText = local.td1
+        td[2].innerText = local.td2
+    }
 }

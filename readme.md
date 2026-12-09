@@ -1,7 +1,3 @@
-# Coisas que quero adicionar (talvez)
-
-- Dar opções de salvamento como pdf e png [Feito]
-
 # o que falta para terminar app?
 
 - Guardar dados em banco de dados local e depois resitituir dados para layout [Feito]
@@ -26,15 +22,14 @@
 - ajuste aquela seta estranha tambem [feito]
 - colocar icons corretos nas opções de navegação [feito]
 
--- Midweek encerrado --
+-- Midweek encerrado -- [Feito]
 
-- Mudar tema do app (claro e escuro)
 - Banco de dados Global [Feito]
 - E adicionar forma de contato e github [Feito]
 
 - Revisar como os dados são salvo no weekend e refinar pq ainda ta dando problema 
 
-- revisar funções/layout para prever possives bugs
+- revisar funções/layout para prever possives bugs [Feito]
     - Resolver coisas simples e de grande importancia para funcionamento do app
     e anotar concertos e melhorias para uma proxima versão do app
     
@@ -51,6 +46,8 @@
 aquela pessoa vai participar/ opção para enviar email ou mensagem diretamente para a pessoa com a parte ou partes que ela tera 
 em um range de semanas
 - Possibilita mudar fonte 
-- e img do documento midweek
-
+- gerar img do documento midweek
+- fazer todas as opções do menu funcionarem
+- remover toda a logica baseada em informações da interface para que seja baseada em atributos das tags
+- forma de adicionar mais temas de discursos
 ---- 

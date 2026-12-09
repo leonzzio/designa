@@ -20,8 +20,8 @@ export function removeclicked(clicked){
     if(clicked.tagName ==`TD`){
 
         const tr = clicked.closest(`tr`)
-        tr.cells[1].textContent = " "
-        tr.cells[2].textContent = " "
+        tr.cells[1].textContent = ``
+        tr.cells[2].textContent = ``
         tr.style.display = `none`
 
         TablesState_tools.ChangeDisplay_State(clicked,false)

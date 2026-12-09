@@ -149,10 +149,23 @@ ipcMain.handle(`weekend:preload`, ()=>{
     return true
 })
 
-ipcMain.on(`SaveState`, (event,state)=>{
-    const result = dbManage(state.local,state.data,false,state.updateExisting)
-    weekendStateCache = undefined
-    return result
+ipcMain.handle(`SaveState`, (_event, state) => {
+    try {
+        const result = dbManage(state.local, state.data, false, state.updateExisting)
+
+        if (weekendStateCache && state.local === `weekendState`) {
+            weekendStateCache.weekendState = JSON.stringify(state.data, null, 2)
+        }
+
+        if (weekendStateCache && state.local === `arrayImg`) {
+            weekendStateCache.arrayImg = JSON.stringify(state.data, null, 2)
+        }
+
+        return result ?? true
+    } catch (error) {
+        console.error(`Failed to save ${state?.local}:`, error)
+        throw error
+    }
 })
 
 ipcMain.handle(`RemoveFromstate`, (_event, request) => {

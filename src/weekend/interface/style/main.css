@@ -409,7 +409,7 @@ main {
     border-radius: 0;
     overflow: hidden;
     box-shadow: 0 2px 8px rgba(23, 43, 77, 0.06);
-    color: #172b4d;
+    color: #26364c;
 }
 
 #papers table,
@@ -447,7 +447,7 @@ main {
     gap: 10px;
     width: 100%;
     margin: 0 0 16px;
-    color: #172b4d;
+    color: #304d78;
     font-size: 20px;
     font-weight: 700;
     text-align: left;
@@ -511,7 +511,7 @@ body.export-image #papers table caption::before {
     border-bottom: 1px solid #dce4ef;
     padding: 10px 12px;
     background-color: #ffffff;
-    color: #172b4d;
+    color: #26364c;
     font-size: 14px;
     line-height: 1.45;
     vertical-align: middle;
@@ -802,7 +802,7 @@ body.export-image .empty-state {
     border-radius: 15px;
     background-color: #ffffff;
     box-shadow: 0 0 24px rgba(15, 31, 55, 0.24);
-    color: #344b6b;
+    color: #26364c;
     font-size: 18px;
     line-height: 1.5;
     text-align: center;

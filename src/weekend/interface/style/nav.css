@@ -34,7 +34,7 @@
     outline: 2px solid transparent;
     outline-offset: 1px;
     background-color: #ffffff;
-    color: #465b7a;
+    color: #304d78;
     text-align: center;
     cursor: pointer;
     box-shadow: 0 2px 7px rgba(23, 43, 77, 0.06);
@@ -48,7 +48,7 @@
     border-color: #e1e5eb;
     outline-color: transparent;
     background-color: #eef1f5;
-    color: #9aa3af;
+    color: #687b94;
     cursor: not-allowed;
     pointer-events: none;
     box-shadow: none;
@@ -103,7 +103,7 @@
     border: 1px solid transparent;
     border-radius: 13px;
     background-color: #ffffff;
-    color: #344b6b;
+    color: #26364c;
     text-align: left;
     opacity: 0;
     visibility: hidden;
@@ -215,7 +215,7 @@ div[data-type="download"] > div img {
 }
 
 div[data-type="download"] > div > span:last-child {
-    color: #344b6b;
+    color: #26364c;
     font-size: 13px;
     line-height: 1.2;
 }
