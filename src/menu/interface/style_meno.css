@@ -39,6 +39,45 @@ select {
     padding: 48px 48px 48px clamp(18px, 2vw, 30px);
 }
 
+.version-notice {
+    box-sizing: border-box;
+    position: fixed;
+    z-index: 19;
+    right: 0;
+    bottom: 0;
+    left: var(--app-sidebar-width);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 10px;
+    margin: 0;
+    padding: 8px 16px;
+    border-top: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-muted);
+    font-size: 12px;
+    line-height: 1.4;
+    text-align: center;
+    box-shadow: 0 -3px 12px rgb(38 54 76 / 6%);
+}
+
+.version-notice p {
+    margin: 0;
+}
+
+.version-notice p + p {
+    margin-top: 0;
+}
+
+.version-notice strong {
+    color: var(--color-primary-dark);
+}
+
+.version-notice a {
+    color: var(--color-primary-dark);
+    font-weight: 600;
+}
+
 .content-column {
     display: grid;
     width: min(100%, 1120px);

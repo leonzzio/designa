@@ -13,6 +13,40 @@
         color: var(--section-color) !important;
     }
 
+    .line--study,
+    .line--president {
+        position: relative;
+    }
+
+    .line--study .content-midweek__study-label,
+    .line--president .content-midweek__president-label {
+        display: block !important;
+        position: absolute;
+        top: 50%;
+        left: auto;
+        right: 215px;
+        transform: translateY(-50%);
+        margin: 0;
+        width: max-content;
+        color: #777 !important;
+        font-size: 13.2px;
+        line-height: normal;
+        white-space: nowrap;
+    }
+
+    .line--study > .content-midweek__topic {
+        max-width: 100%;
+    }
+
+    .line--president > .content-midweek__opening {
+        max-width: 100%;
+    }
+
+    div {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
     html,
     body {
         width: auto;
@@ -42,14 +76,14 @@
 
     main > article.content-midweek {
         box-sizing: border-box;
-        width: calc(100% - 50px);
+        width: calc(100% - 40px);
         min-height: 0;
         margin: 0 auto 15px;
-        padding: 5px;
+        padding: 5px 10px;
         transform: none;
         zoom: 1;
         border: 0.5mm solid #aaa;
-        border-radius: 1mm;
+        border-radius: calc(1mm + 5px);
         box-shadow: none;
         break-inside: avoid-page;
         page-break-inside: avoid;
@@ -134,24 +168,35 @@
     }
 
     .content-midweek__participant {
-        width: 220px;
-        min-width: 220px;
-        max-width: 220px;
+        width: var(--participant-print-content-width);
+        min-width: var(--participant-print-content-width);
+        max-width: var(--participant-print-content-width);
         min-height: 0;
         margin: 0;
-        font-size: 16px;
+        font-size: var(--participant-print-font-size);
         justify-self: end;
+        transform: translateX(18px);
         text-align: left;
         border: 0;
         border-radius: 0;
         padding: 0;
         background: transparent;
+        overflow: hidden;
+        overflow-wrap: normal;
+        white-space: nowrap;
+        text-overflow: clip;
         box-shadow: none;
     }
 
-    .content-midweek [contenteditable="true"]:not(.content-midweek__topic) {
+    .content-midweek [contenteditable="true"]:not(.content-midweek__topic):not(.content-midweek__participant) {
         overflow: visible;
         white-space: nowrap;
+    }
+
+    .content-midweek .line--president [contenteditable="true"].content-midweek__opening {
+        overflow: hidden;
+        overflow-wrap: anywhere;
+        white-space: normal;
     }
 
     .nomeet__title {

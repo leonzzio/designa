@@ -151,6 +151,8 @@ function life(content){
     const line = lineTemplate.cloneNode(true)
     const topic = line.querySelector(`.content-midweek__topic`)
     topic.textContent = `${startIndex_life}. Estudo bíblico de congregação`
+    line.classList.add(`line--study`)
+    line.querySelector(`.content-midweek__study-label`).textContent = `Dirigente|Leitor:`
     insertAfter.after(line)
 }
 

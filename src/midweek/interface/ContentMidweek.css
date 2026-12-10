@@ -1,6 +1,8 @@
 /* Contêiner principal */
 .content-midweek {
     --midweek-side-rail: clamp(240px, 24vw, 300px);
+    --participant-print-content-width: 220px;
+    --participant-print-font-size: 16px;
     position: relative;
     width: min(297mm, calc(100vw - var(--app-sidebar-width) - var(--midweek-side-rail) - 48px));
     height: fit-content;
@@ -94,6 +96,24 @@
     line-height: 1.3;
 }
 
+.line--president {
+    position: relative;
+}
+
+.line--president > .content-midweek__opening {
+    max-width: calc(100% - 142px);
+}
+
+.content-midweek__president-label {
+    position: absolute;
+    top: 50%;
+    left: calc(60% + 8px);
+    transform: translate(-100%, -50%);
+    color: #777;
+    font-size: 19px;
+    white-space: nowrap;
+}
+
 .content-midweek__date,
 .content-midweek__opening {
     color: #000;
@@ -149,6 +169,29 @@
     justify-self: start;
 }
 
+.line--study {
+    position: relative;
+}
+
+.line--study > .content-midweek__topic {
+    max-width: calc(100% - 166px);
+}
+
+.content-midweek__study-label {
+    display: none;
+    color: #777;
+    font-size: 19px;
+    white-space: nowrap;
+}
+
+.line--study .content-midweek__study-label {
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: calc(60% + 8px);
+    transform: translate(-100%, -50%);
+}
+
 .content-midweek__topic:focus,
 .content-midweek__date:focus,
 .content-midweek__opening:focus {
@@ -199,9 +242,11 @@
     color: #000;
     font-size: 20px;
     line-height: 1.35;
-    overflow-x: auto;
-    overflow-y: hidden;
+    overflow: hidden;
+    overflow-wrap: normal;
     white-space: nowrap;
+    text-overflow: clip;
+    transform: translateX(8px);
     box-shadow: 10px 0 24px -8px rgba(15, 31, 55, 0.24);
 }
 
@@ -210,11 +255,17 @@
     outline-offset: 1px;
 }
 
-.content-midweek [contenteditable="true"]:not(.content-midweek__topic) {
+.content-midweek [contenteditable="true"]:not(.content-midweek__topic):not(.content-midweek__participant) {
     overflow-x: auto;
     overflow-y: hidden;
     overflow-wrap: normal;
     white-space: nowrap;
+}
+
+.content-midweek .line--president [contenteditable="true"].content-midweek__opening {
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    white-space: normal;
 }
 
 /* Dimensões e ajustes para impressão */

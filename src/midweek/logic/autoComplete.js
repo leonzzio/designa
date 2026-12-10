@@ -1,3 +1,5 @@
+import { participantTextFits } from "./participantTextLimit.js";
+
 let names = []
 let matchingNames = []
 let activeTarget = null
@@ -189,7 +191,10 @@ document.addEventListener(`keydown`, event => {
 
     event.preventDefault()
     const selectedName = matchingNames[0]
-    target.textContent = `${currentText.slice(0, actualTextStart)}${selectedName}${currentText.slice(actualTextEnd)}`
+    const replacementText = `${currentText.slice(0, actualTextStart)}${selectedName}${currentText.slice(actualTextEnd)}`
+    if (!participantTextFits(target, replacementText)) return
+
+    target.textContent = replacementText
     placeCaretAtTextOffset(target, actualTextStart + selectedName.length)
     hideSuggestions()
 })
