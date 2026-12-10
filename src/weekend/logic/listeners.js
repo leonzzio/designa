@@ -8,7 +8,7 @@ import { TablesState_tools } from "./TableManage/tableState_control.js"
 import { addImg } from "./sheet/sheetManage.js"
 
 const papers = document.getElementById(`papers`)
-const toolButtons = document.querySelectorAll(`.tool-panel > nav > div`)
+const toolButtons = document.querySelectorAll(`.tool-panel > nav > *`)
 
 document.getElementById(`meio-Semana`).addEventListener(`click`, () => {
     window.adress.switch(`midweek`)
@@ -84,23 +84,16 @@ document.getElementById(`papers`).addEventListener('focusout', (e)=> handleKeydo
 
 // ---------------------------------
 
-document.querySelector(`div.details`).addEventListener(`click`, (e)=>{
-
-    const clicked = e.target.closest(`div.pdf-option, div.img-option`)
-    if(!clicked || !e.currentTarget.contains(clicked) || !hasTables()) return
-
-    const option = clicked.classList.contains(`pdf-option`) ? `pdf-option` : `img-option`
-    dispatcher(option, clicked)
-})
-
 document.querySelector(`nav`).addEventListener(`click`, (e)=>{
 
     e.stopPropagation()
     if(!hasTables()) return updateToolsAvailability()
-    const clicked = e.target.closest(`div`)
+    const clicked = e.target.closest(`div, button`)
     if(!clicked) return DeactivateButton()
 
     DeactivateButton()
+    if(clicked.id === `export-pdf`) return dispatcher(clicked.id,clicked)
+
     clicked.classList.add(`click`)
 
     dispatcher(clicked.id,clicked) 

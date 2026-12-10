@@ -16,6 +16,16 @@
     font-family: Arial, sans-serif;
 }
 
+.window-drag-region {
+    position: fixed;
+    top: 0;
+    left: env(titlebar-area-x, 0px);
+    z-index: 10000;
+    width: env(titlebar-area-width, calc(100% - 138px));
+    height: 20px;
+    -webkit-app-region: drag;
+}
+
 .app-sidebar__link,
 #meio-Semana,
 #weekend {
@@ -86,11 +96,11 @@
     outline-offset: 3px;
 }
 
-body.export-image .app-sidebar {
-    display: none !important;
-}
-
 @media (max-width: 600px) {
+    .window-drag-region {
+        height: 18px;
+    }
+
     :root {
         --app-sidebar-width: 76px;
     }

@@ -48,10 +48,8 @@ export function addLine(clicked){
 }
 
 // ----------
-export async function exportDocument(format = `pdf`) {
+export async function exportDocument() {
     try {
-        if (format === `img`) return await window.download.images()
-
         const tables = document.querySelectorAll(`#papers > .a4 table`)
         const firstCaption = tables[0]?.querySelector(`caption`)?.textContent.trim()
         const lastCaption = tables[tables.length - 1]?.querySelector(`caption`)?.textContent.trim()
@@ -63,7 +61,7 @@ export async function exportDocument(format = `pdf`) {
 
         return await window.download.pdf(valueString)
     } catch (error) {
-        console.error(`Failed to export document as ${format}`, error)
-        window.alert(`Não foi possível exportar o documento como ${format.toUpperCase()}. Consulte o console para detalhes.`)
+        console.error(`Failed to export document as PDF`, error)
+        window.alert(`Não foi possível exportar o documento como PDF. Consulte o console para detalhes.`)
     }
 }

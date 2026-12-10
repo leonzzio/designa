@@ -15,6 +15,7 @@
 </head>
 
 <body>
+    <div class="window-drag-region" aria-hidden="true"></div>
     <div class="app-sidebar" role="navigation" aria-label="Navegação da aplicação">
         <a class="app-sidebar__link" href="../../menu/interface/menu.html" aria-label="Início" title="Início">
             <span class="app-sidebar__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-6h6v6"/></svg></span>
@@ -75,8 +76,11 @@
             <h3>Ferramentas</h3>
             <nav>
                 <div id="Table_remove"><img src="../../../icons/dark/removeTable.png" alt=""><span>Remover linha / tabela</span></div>
-                <div id="Table_addLine"><img src="../../../icons/dark/addTable.png" alt=""><span>Adicionar linha</span></div>
-                <div id="download"><img src="../../../icons/dark/download.png" alt=""><span>Baixar</span></div>
+                <div id="Table_addLine"><img src="../../../icons/dark/addtable.png" alt=""><span>Adicionar linha</span></div>
+                <button id="export-pdf" type="button" aria-label="Exportar PDF" title="Exportar PDF">
+                    <img src="../../../icons/dark/pdf.png" alt="">
+                    <span>PDF</span>
+                </button>
             </nav>
             <div class="details"></div>
  
@@ -154,17 +158,6 @@
                 </span>
             </div>
 
-            <div data-type="download">
-                <div class="pdf-option">
-                    <span><img src="../../../icons/dark/pdf.png"></span>
-                    <span><strong>.pdf</strong></span>
-                </div>
-                <hr>
-                <div class="img-option">
-                    <span><img src="../../../icons/dark/addImg.png"></span>
-                    <span><strong>.png</strong></span>
-                </div>
-            </div>
             <div data-type="themeErro">
 
                 <span class="main-text">

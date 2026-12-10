@@ -1,5 +1,38 @@
+import { app } from 'electron';
 import fs from 'node:fs';
 import path from 'node:path';
+
+const writableDatabaseFiles = {
+    weekendState: path.join(`weekend_db`, `weekendState.json`),
+    arrayImg: path.join(`weekend_db`, `arrayImg.json`),
+    midweekState: path.join(`midweek_db`, `sheetContent.json`),
+    names: path.join(`midweek_db`, `namesDb.json`)
+}
+
+function getWritableDatabaseFile(databaseName){
+    const relativePath = writableDatabaseFiles[databaseName]
+    if(!relativePath) throw new Error(`Unknown writable database: ${databaseName}`)
+
+    const filePath = path.join(app.getPath(`userData`), `DB`, relativePath)
+    if(fs.existsSync(filePath)) return filePath
+
+    fs.mkdirSync(path.dirname(filePath), { recursive:true })
+
+    const legacyPath = path.resolve(`DB`, relativePath)
+    const bundledPath = path.join(import.meta.dirname, relativePath)
+    const sourcePath = [legacyPath, bundledPath].find(candidate => fs.existsSync(candidate))
+    if(!sourcePath){
+        throw new Error(`Could not find a source file to initialize ${databaseName}: ${relativePath}`)
+    }
+
+    try {
+        fs.copyFileSync(sourcePath, filePath, fs.constants.COPYFILE_EXCL)
+    } catch (error) {
+        if(error.code !== `EEXIST`) throw error
+    }
+
+    return filePath
+}
 
 function atomicWriteJson(filePath, value){
     fs.mkdirSync(path.dirname(filePath), { recursive:true })
@@ -15,20 +48,20 @@ function atomicWriteJson(filePath, value){
 }
 
 function readJsonArray(filePath){
-    if(!fs.existsSync(filePath) || fs.readFileSync(filePath, `utf-8`).trim() === ``){
+    if(!fs.existsSync(filePath)){
         atomicWriteJson(filePath, [])
         return `[]`
     }
 
     const raw = fs.readFileSync(filePath, `utf-8`)
     try {
+        if(raw.trim() === ``) throw new SyntaxError(`${filePath} is empty`)
         const value = JSON.parse(raw)
         if(!Array.isArray(value)) throw new TypeError(`${filePath} must contain an array`)
         return raw
     } catch (error) {
         console.error(`Invalid JSON database ${filePath}:`, error)
-        atomicWriteJson(filePath, [])
-        return `[]`
+        throw error
     }
 }
  
@@ -66,13 +99,12 @@ export function dbManage(requirement,value,read,updateExisting){
         default:
             break;
     }
-
-
 }
 
 function getTheme(locator){
 
-    const datas = fs.readFileSync('DB/weekend_db/themes.json', 'utf8');
+    const filePath = path.join(import.meta.dirname, `weekend_db`, `themes.json`)
+    const datas = fs.readFileSync(filePath, `utf8`);
     const array = JSON.parse(datas)    
     return array[locator - 1]
 
@@ -80,7 +112,7 @@ function getTheme(locator){
 
 //  dava pra ser uma função so, mas sabe como é ne....
 function WeekendState(state,read){
-    const filePath = `DB/weekend_db/weekendState.json`
+    const filePath = getWritableDatabaseFile(`weekendState`)
     if(read) return readJsonArray(filePath)
     if(!Array.isArray(state)) throw new TypeError(`The weekend database must contain an array`)
     atomicWriteJson(filePath, state)
@@ -89,7 +121,8 @@ function WeekendState(state,read){
 
 function handleMidweekState(content,read,updateExisting = false){
 
-    const midweekState = JSON.parse(fs.readFileSync(`DB/midweek_db/sheetContent.json`, `utf-8`))
+    const filePath = getWritableDatabaseFile(`midweekState`)
+    const midweekState = JSON.parse(fs.readFileSync(filePath, `utf-8`))
 
     if(read) return midweekState
 
@@ -119,16 +152,16 @@ function handleMidweekState(content,read,updateExisting = false){
         midweekState.push(content)
     }
 
-    fs.writeFileSync(`DB/midweek_db/sheetContent.json`, JSON.stringify(midweekState, null, 2), `utf-8`)
+    atomicWriteJson(filePath, midweekState)
 }
 
 function removeMidweekState(date){
 
-    const filePath = `DB/midweek_db/sheetContent.json`
+    const filePath = getWritableDatabaseFile(`midweekState`)
     const midweekState = JSON.parse(fs.readFileSync(filePath, `utf-8`))
  
     const updatedState = midweekState.filter(item => item?.DETAILS?.date !== date)
-    fs.writeFileSync(filePath, JSON.stringify(updatedState, null, 2), `utf-8`)
+    atomicWriteJson(filePath, updatedState)
     
 }
 
@@ -147,7 +180,7 @@ function saveNoMeetingDate(value){
         noMeeting.posi = String(position)
     }
 
-    const filePath = `DB/midweek_db/sheetContent.json`
+    const filePath = getWritableDatabaseFile(`midweekState`)
     const midweekState = JSON.parse(fs.readFileSync(filePath, `utf-8`))
     if (!Array.isArray(midweekState)) {
         throw new TypeError(`The midweek database must contain an array.`)
@@ -164,7 +197,7 @@ function saveNoMeetingDate(value){
         midweekState.splice(existingIndex, 1, noMeeting)
     }
 
-    fs.writeFileSync(filePath, JSON.stringify(midweekState, null, 2), `utf-8`)
+    atomicWriteJson(filePath, midweekState)
     return true
 }
 
@@ -174,7 +207,7 @@ function removeNoMeetingDate(date){
         throw new TypeError(`The no-meeting date must be a non-empty string.`)
     }
 
-    const filePath = `DB/midweek_db/sheetContent.json`
+    const filePath = getWritableDatabaseFile(`midweekState`)
     const midweekState = JSON.parse(fs.readFileSync(filePath, `utf-8`))
     if (!Array.isArray(midweekState)) {
         throw new TypeError(`The midweek database must contain an array.`)
@@ -185,13 +218,13 @@ function removeNoMeetingDate(date){
         return false
     }
 
-    fs.writeFileSync(filePath, JSON.stringify(updatedState, null, 2), `utf-8`)
+    atomicWriteJson(filePath, updatedState)
     return true
 }
 
 
 function ArrayImg(images,read){
-    const filePath = 'DB/weekend_db/arrayImg.json'
+    const filePath = getWritableDatabaseFile(`arrayImg`)
     if(read) return readJsonArray(filePath)
 
     if(
@@ -212,22 +245,22 @@ function ArrayImg(images,read){
 
 function saveNames(names,read) {
     
-    const filePath = `DB/midweek_db/namesDb.json`
+    const filePath = getWritableDatabaseFile(`names`)
     if (read) return JSON.parse(fs.readFileSync(filePath, `utf-8`))
 
-    fs.writeFileSync(filePath, JSON.stringify(names, null, 2), `utf-8`)
+    atomicWriteJson(filePath, names)
 }
 
 function removeName(name) {
 
-    const filePath = `DB/midweek_db/namesDb.json`
+    const filePath = getWritableDatabaseFile(`names`)
     const savedNames = JSON.parse(fs.readFileSync(filePath, `utf-8`))
     if (!Array.isArray(savedNames) || savedNames.some(savedName => typeof savedName !== `string`)) {
         throw new TypeError(`The names database must contain an array of strings`)
     }
 
     const updatedNames = savedNames.filter(savedName => savedName !== name)
-    fs.writeFileSync(filePath, JSON.stringify(updatedNames, null, 2), `utf-8`)
+    atomicWriteJson(filePath, updatedNames)
     return updatedNames
 }
 

@@ -1,39 +1,29 @@
-# o que falta para terminar app?
+# Designa
 
-- Guardar dados em banco de dados local e depois resitituir dados para layout [Feito]
+- Esse app foi feito pensando em irmãos que tem a responsabilidade de de atualizar as folhas de designações da congregação
+acelera o processo de criação e de organização dessas folhas.
 
-- conseguir colocar nome dos participantes nos formulários apropriados [feito]
-    - Isso inclui sugestões com base no banco de dados global [feito]
+## Funcionalidades
 
-- Possibilidade de marca semana como "sem reunião" [Feito]
-    - dedfinir layout pra botão [Feito]
-    - dedfinri layout da folha que irá aparecer [Feito]
-    - coordenação com a folha padrão no DB [Feito]
+- Atualmente tem duas areas principais que são: Meio de Semana e Fim de semana
+obviamente cada uma com suas features e utilizações pensada por alguem que frequentemente tem resposabilidade de criar essas folhas 
+e atualizar o quadro de anuncios da congregação
 
-- ta tendo problema na hora de manter a ordem nas folhas, resolva. [Feito]
-- Filtrar o rogramação de leitura da Bíblia para a Celebração no scraper [Feiito]
+# Meio de Semana
 
-- Concertar layout da folha para que fique simetrica e padronizada com restante do app [Feito]
-    - da opção de excluir folha [Frito]
+Aqui voce pode selecionar o mes e depois que vc desejar para criar as desigações
+[img1] -> [img2]
 
-- salve os dados que são adicionado as divs._topics para que se o user editar isso mude no DB [Feito]
+Depois disso irá surgir a folha de designações daquela semana, tendo a possibilidade de adicionar nome dos participantes de cada parte.
+[img3]
 
-- Gerar pdf [feito]
-- ajuste aquela seta estranha tambem [feito]
-- colocar icons corretos nas opções de navegação [feito]
+essa parte conta tambem com um banco de dados de autocomplete que é criado pelo proprio usuario na aba inicio
+[img4] -> [img5]
 
--- Midweek encerrado -- [Feito]
+# FIm de semana
 
-- Banco de dados Global [Feito]
-- E adicionar forma de contato e github [Feito]
 
-- Revisar como os dados são salvo no weekend e refinar pq ainda ta dando problema 
 
-- revisar funções/layout para prever possives bugs [Feito]
-    - Resolver coisas simples e de grande importancia para funcionamento do app
-    e anotar concertos e melhorias para uma proxima versão do app
-    
--- mvp do app encerrado --
 -----
 # Para proximas versão do app
 
@@ -46,8 +36,11 @@
 aquela pessoa vai participar/ opção para enviar email ou mensagem diretamente para a pessoa com a parte ou partes que ela tera 
 em um range de semanas
 - Possibilita mudar fonte 
-- gerar img do documento midweek
+- gerar img do documento midweek e weekend
 - fazer todas as opções do menu funcionarem
 - remover toda a logica baseada em informações da interface para que seja baseada em atributos das tags
 - forma de adicionar mais temas de discursos
+- Torna app mais responsivo
+
+
 ---- 

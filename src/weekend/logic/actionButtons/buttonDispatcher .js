@@ -28,30 +28,11 @@ export function dispatcher (path,clicked){
 
         // ---------------------------
 
-        case "pdf-option":
-            exportDocument(`pdf`)
-        break
-
-        case "img-option":
-            exportDocument(`img`)
-        break
-
-        case "download":
-            details(`download`)
+        case "export-pdf":
+            exportDocument()
         break
 
         // ---------------------------
 
     }
 }
-
-
-
-// aparentemente o sistema para exporta como pdf e img fuincionam
-// so que ainda falta testar com imgs nas folhas, no caso do pdf
-// e para salvar como imagem é melhor eu tentar salvar varias imagens uma de cada folha
-// descubra se o electron da essa opção ou se tem alguma forma de fazer isso
-
-// peça tambem para que ele adicione pdf ou img na descrição dependendo da natureza do arquivo
-//  e adicionar quais meses são abrangidos tipo - designações pdf janeiro-março
-// e coisas assim

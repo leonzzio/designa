@@ -12,87 +12,6 @@ main {
     overflow: auto;
 }
 
-/* =========================
-   PAPPER
-   ========================= */
-
-body.export-image {
-    display: block;
-    width: 210mm;
-    height: 297mm;
-    margin: 0;
-    padding: 0;
-    overflow: hidden;
-    background: white;
-}
-
-body.export-image aside,
-body.export-image .sheet_actions {
-    display: none !important;
-}
-
-body.export-image main {
-    display: block;
-    position: static;
-    width: 210mm;
-    height: 297mm;
-    margin: 0;
-    padding: 0;
-    overflow: hidden;
-    background: white;
-}
-
-
-body.export-image #papers table caption::after {
-    content: none;
-    display: none;
-}
-
-body.export-image #papers {
-    display: block;
-    width: 210mm;
-    height: 297mm;
-    margin: 0;
-    padding: 0;
-    zoom: 1;
-}
-
-body.export-image .a4 {
-    display: none;
-    position: relative;
-    box-sizing: border-box;
-    width: 210mm;
-    height: 297mm;
-    margin: 0;
-    padding: 10mm;
-    overflow: hidden;
-    zoom: 1;
-    transform: none;
-    background: white;
-    box-shadow: none;
-    outline: none;
-}
-
-body.export-image .a4.capture-target {
-    display: block;
-}
-
-body.export-image .sheetImg img {
-    max-width: 100% !important;
-    print-color-adjust: exact;
-    -webkit-print-color-adjust: exact;
-}
-
-body.export-image table {
-    box-shadow: none;
-    print-color-adjust: exact;
-    -webkit-print-color-adjust: exact;
-}
-body.export-image #papers table th {
-    background-color: transparent !important;
-    color: #000 !important;
-}
-
 #papers{
 
     display: block;
@@ -464,15 +383,6 @@ main {
     border-radius: 0;
     background: transparent url("../../../../icons/dark/calendar.png") center / contain no-repeat;
 }
-body.export-image #papers table caption::before {
-    content: "";
-    display: inline-block;
-    flex: 0 0 24px;
-    width: 24px;
-    height: 24px;
-    background: transparent url("../../../../icons/dark/calendar.png") center / contain no-repeat;
-}
-
 #papers table caption::after {
     content: "";
     flex: 1 1 auto;
@@ -588,27 +498,6 @@ body.export-image #papers table caption::before {
     }
 }
 
-body.export-image #papers {
-    display: block;
-    width: 210mm;
-    height: 297mm;
-    margin: 0;
-    padding: 0;
-    zoom: 1;
-}
-
-body.export-image #papers .a4 {
-    width: 210mm;
-    max-width: 210mm;
-    min-height: 0;
-    height: 297mm;
-    margin: 0;
-    padding: 10mm;
-    overflow: hidden;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-}
 #papers .a4 {
     padding: 20mm 16mm 16mm;
     border: 1px solid #cbd7e6;
@@ -689,12 +578,6 @@ body.export-image #papers .a4 {
     }
 }
 
-body.export-image #papers .a4 {
-    padding: 10mm;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-}
 #papers .a4 {
     padding: 16mm 12mm 12mm;
     border-color: #b8c7da;
@@ -762,15 +645,6 @@ body.export-image #papers .a4 {
 }
 
 
-body.export-image #papers {
-    gap: 0;
-    padding: 0;
-}
-
-body.export-image #papers .a4 {
-    zoom: 1 !important;
-}
-
 table,
 table th,
 table td {
@@ -788,8 +662,7 @@ main > .empty-state {
     pointer-events: none;
 }
 
-main:has(#papers .a4) > .empty-state,
-body.export-image .empty-state {
+main:has(#papers .a4) > .empty-state {
     display: none !important;
 }
 

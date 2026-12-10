@@ -1,4 +1,4 @@
-import { app, BrowserWindow, ipcMain, dialog } from 'electron';
+import { app, BrowserWindow, ipcMain, dialog, Menu } from 'electron';
 import { writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import path from 'path'
@@ -16,16 +16,26 @@ const weekContent = Object.create(null);
 
 const weeksPromises = new Map();
 function createWindow(){
-
+    Menu.setApplicationMenu(null);
     win = new BrowserWindow({
     width: 800,
     height: 600,
+    titleBarStyle: 'hidden',
+    ...(process.platform !== 'darwin' ? { titleBarOverlay: true } : {}),
     webPreferences:{
+        devTools: true,
         nodeIntegration: false,
         contextIsolation: true,
         preload: path.join(import.meta.dirname,'preload.js')
     }
     }); 
+    win.maximize();
+    win.webContents.on('before-input-event', (event, input) => {
+        if (input.type === 'keyDown' && input.control && input.shift && input.key.toLowerCase() === 'i') {
+            event.preventDefault();
+            win.webContents.toggleDevTools();
+        }
+    });
 
     win.loadFile('src/menu/interface/menu.html');
 }
@@ -225,134 +235,7 @@ async function downloadDocument(event, valueString) {
     return { canceled: false, filePath: outputPath }
 }
 
-async function saveDocumentImages(event) {
-    const exportWindow = BrowserWindow.fromWebContents(event.sender)
-    if (!exportWindow || exportWindow.isDestroyed()) {
-        throw new Error(`The exporting window is no longer available`)
-    }
-
-    const result = await dialog.showOpenDialog(exportWindow, {
-        title: `Selecionar pasta para salvar as imagens`,
-        properties: [`openDirectory`, `createDirectory`]
-    })
-    if (result.canceled || result.filePaths.length === 0) {
-        return { canceled: true }
-    }
-
-    const { webContents } = exportWindow
-    const previousContentSize = exportWindow.getContentSize()
-    const previousBounds = exportWindow.getBounds()
-    const wasMaximized = exportWindow.isMaximized()
-    const wasFullScreen = exportWindow.isFullScreen()
-    let exportState
-    const savedFiles = []
-
-    try {
-        exportState = await webContents.executeJavaScript(`(async () => {
-            const images = [...document.querySelectorAll("#papers img[src]:not([src=''])")]
-            await Promise.all([document.fonts.ready, ...images.map(image => image.decode())])
-
-            const sheets = [...document.querySelectorAll("#papers > .a4")]
-            if (sheets.length === 0) throw new Error("There are no sheets to export")
-
-            const state = {
-                hadExportMode: document.body.classList.contains("export-image"),
-                captureTargets: sheets.map(sheet => sheet.classList.contains("capture-target"))
-            }
-            document.body.classList.add("export-image")
-            sheets.forEach((sheet, index) => sheet.classList.toggle("capture-target", index === 0))
-
-            const bounds = sheets[0].getBoundingClientRect()
-            return {
-                ...state,
-                width: Math.ceil(bounds.width),
-                height: Math.ceil(bounds.height),
-                sheets: sheets.map(sheet => ({
-                    captions: [...sheet.querySelectorAll("table caption")]
-                        .map(caption => caption.textContent.trim())
-                        .filter(Boolean)
-                }))
-            }
-        })()`)
-
-        const { width, height, sheets } = exportState
-        if (height > 32767 || width > 32767) {
-            throw new RangeError(`The sheet is too large to capture as a PNG`)
-        }
-
-        if (wasFullScreen) exportWindow.setFullScreen(false)
-        if (wasMaximized) exportWindow.unmaximize()
-        exportWindow.setContentSize(width, height)
-        await webContents.executeJavaScript(`new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))`)
-
-        for (let index = 0; index < sheets.length; index++) {
-            await webContents.executeJavaScript(`(() => {
-                const sheets = [...document.querySelectorAll("#papers > .a4")]
-                sheets.forEach((sheet, sheetIndex) => {
-                    sheet.classList.toggle("capture-target", sheetIndex === ${index})
-                })
-                return new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
-            })()`)
-
-            const image = await webContents.capturePage({ x: 0, y: 0, width, height })
-            if (image.isEmpty()) {
-                throw new Error(`Failed to capture sheet ${index + 1}`)
-            }
-
-            const captions = sheets[index].captions
-            const label = captions.length === 0
-                ? `Arranjo folha ${index + 1}`
-                : captions.length === 1
-                    ? `Arranjo de ${captions[0]}`
-                    : `Arranjo de ${captions[0]}-${captions[captions.length - 1]}`
-            const baseName = label
-                .replace(/[<>:"/\\|?*\x00-\x1F]/g, `-`)
-                .replace(/[. ]+$/g, ``)
-                .slice(0, 150) || `Arranjo folha ${index + 1}`
-
-            savedFiles.push(await writeUniqueImage(result.filePaths[0], baseName, image.toPNG()))
-        }
-
-        return { canceled: false, filePaths: savedFiles }
-    } finally {
-        if (!webContents.isDestroyed() && exportState) {
-            await webContents.executeJavaScript(`(() => {
-                document.body.classList.toggle("export-image", ${exportState.hadExportMode})
-                const sheets = [...document.querySelectorAll("#papers > .a4")]
-                const previousTargets = ${JSON.stringify(exportState.captureTargets)}
-                sheets.forEach((sheet, index) => {
-                    sheet.classList.toggle("capture-target", previousTargets[index] === true)
-                })
-            })()`).catch(error => {
-                console.error(`Failed to restore the document after image export`, error)
-            })
-        }
-
-        if (!exportWindow.isDestroyed()) {
-            exportWindow.setContentSize(previousContentSize[0], previousContentSize[1])
-            exportWindow.setBounds(previousBounds)
-            if (wasMaximized) exportWindow.maximize()
-            if (wasFullScreen) exportWindow.setFullScreen(true)
-        }
-    }
-}
-
-async function writeUniqueImage(directory, baseName, imageData) {
-    for (let number = 1; ; number++) {
-        const suffix = number === 1 ? `` : ` (${number})`
-        const filePath = path.join(directory, `${baseName}${suffix}.png`)
-
-        try {
-            await writeFile(filePath, imageData, { flag: `wx` })
-            return filePath
-        } catch (error) {
-            if (error.code !== `EEXIST`) throw error
-        }
-    }
-}
 ipcMain.handle(`download`, downloadDocument)
-
-ipcMain.handle(`download:images`, saveDocumentImages)
 
 app.whenReady().then(createWindow);
 
