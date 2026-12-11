@@ -42,5 +42,4 @@ em um range de semanas
 - forma de adicionar mais temas de discursos
 - Torna app mais responsivo
 
-
----- 
+----

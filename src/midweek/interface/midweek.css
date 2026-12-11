@@ -22,6 +22,45 @@ main {
     min-height: 100vh;
 }
 
+main > .connection-status {
+    position: fixed;
+    inset: 0 0 auto calc(var(--app-sidebar-width) + var(--midweek-side-rail));
+    z-index: 30;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+    animation: connection-status-enter 240ms ease-out both;
+}
+
+.connection-status[hidden] {
+    display: none;
+}
+
+.connection-status p {
+    max-width: calc(100% - 32px);
+    margin: 0;
+    padding: 12px 20px;
+    border: 1px solid #d64545;
+    border-radius: 0 0 12px 12px;
+    background: #fff;
+    box-shadow: 0 4px 16px rgba(15, 31, 55, 0.2);
+    color: #a32626;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+}
+
+@keyframes connection-status-enter {
+    from {
+        transform: translateY(-100%);
+    }
+
+    to {
+        transform: translateY(12px);
+    }
+}
+
 main > .empty-state {
     position: absolute;
     inset: 0 0 0 calc(var(--app-sidebar-width) + var(--midweek-side-rail));
@@ -140,6 +179,10 @@ img {
     width: 100%;
     flex-direction: column;
     gap: 8px;
+}
+
+.month_week[aria-disabled="true"] {
+    opacity: 0.55;
 }
 
 .month_week > .months,
@@ -309,6 +352,11 @@ img {
     .week-option__no-meeting,
     .tool-button {
         transition: none;
+    }
+
+    main > .connection-status {
+        animation: none;
+        transform: translateY(12px);
     }
 }
 

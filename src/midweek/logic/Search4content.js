@@ -53,7 +53,46 @@ function buildOptions(dates) {
 
 const header = document.querySelector(`.header`)
 const backButton = document.querySelector(`.weeks-back`)
+const monthWeek = document.querySelector(`.month_week`)
+const connectionStatus = document.querySelector(`.connection-status`)
 let selectedMonth
+let connectivityCheckId = 0
+
+async function updateConnectivity() {
+	const checkId = ++connectivityCheckId
+	if (monthWeek) {
+		monthWeek.inert = true
+		monthWeek.setAttribute(`aria-disabled`, `true`)
+	}
+	let isOnline = navigator.onLine
+	if (isOnline) {
+		const controller = new AbortController()
+		const timeout = setTimeout(() => controller.abort(), 5000)
+		try {
+			await fetch(`https://www.jw.org/`, {
+				method: `HEAD`,
+				mode: `no-cors`,
+				cache: `no-store`,
+				signal: controller.signal
+			})
+		} catch {
+			isOnline = false
+		} finally {
+			clearTimeout(timeout)
+		}
+	}
+	if (checkId !== connectivityCheckId) return
+
+	if (monthWeek) {
+		monthWeek.inert = !isOnline
+		monthWeek.setAttribute(`aria-disabled`, String(!isOnline))
+	}
+	if (connectionStatus) connectionStatus.hidden = isOnline
+}
+
+updateConnectivity()
+window.addEventListener(`online`, updateConnectivity)
+window.addEventListener(`offline`, updateConnectivity)
 
 function updateView(showWeeks) {
 	if (header) header.textContent = showWeeks ? `Semanas` : `Meses`
