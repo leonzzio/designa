@@ -1,6 +1,6 @@
 # Designa
 
-![Ícone do Designa](screenshots/Designa.png)
+![Ícone do Designa](screenshots/Designaicon.png)
 
 O **Designa** é um aplicativo desktop desenvolvido para auxiliar irmãos que têm a responsabilidade de preparar as folhas de designações da congregação.
 
@@ -75,7 +75,7 @@ Em breve, o aplicativo estará disponível na Microsoft Store.
 
 Para encontrá-lo, basta pesquisar por **Designa** e procurar pelo seguinte ícone:
 
-![Ícone do Designa](screenshots/Designa.png)
+![Ícone do Designa](screenshots/Designaicon.png)
 
 ## Melhorias planejadas
 
