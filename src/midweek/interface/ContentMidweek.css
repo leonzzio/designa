@@ -1,13 +1,16 @@
 /* Contêiner principal */
 .content-midweek {
-    --midweek-side-rail: clamp(240px, 24vw, 300px);
-    --participant-print-content-width: 220px;
+    --midweek-side-rail: clamp(130px, calc(42.5vw - 252.5px), 300px);
+    --participant-min-width: 150px;
+    --participant-max-width: 280px;
+    --participant-label-slot-width: 130px;
     --participant-print-font-size: 16px;
+    container-type: inline-size;
     position: relative;
-    width: min(297mm, calc(100vw - var(--app-sidebar-width) - var(--midweek-side-rail) - 48px));
+    width: min(297mm, calc(100vw - var(--app-sidebar-width) - var(--midweek-side-rail) - 24px));
     height: fit-content;
     margin: 28px auto 24px;
-    padding: 24px 50px;
+    padding: 24px 0 24px clamp(12px, 3vw, 32px);
     border: 1.5px solid #999;
     border-radius: 13px;
     background: #fff;
@@ -63,11 +66,11 @@
 /* Cabeçalho e informações iniciais */
 .content-midweek__header {
     margin: 0 0 5px;
-    padding-right: 40px;
+    padding-right: 0;
 }
 
 .content-midweek__header > .line {
-    width: calc(100% + 40px);
+    width: 100%;
 }
 
 .content-midweek__date {
@@ -87,7 +90,7 @@
     width: fit-content;
     max-width: 100%;
     box-sizing: border-box;
-    margin-top: 8px;
+    margin: 8px 0 0;
     padding: 5px 8px;
     border: 1px solid transparent;
     border-radius: 8px;
@@ -96,22 +99,19 @@
     line-height: 1.3;
 }
 
-.line--president {
-    position: relative;
-}
-
 .line--president > .content-midweek__opening {
-    max-width: calc(100% - 142px);
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
 }
 
 .content-midweek__president-label {
-    position: absolute;
-    top: 50%;
-    left: calc(60% + 8px);
-    transform: translate(-100%, -50%);
+    min-width: 0;
+    max-width: 100%;
+    margin-inline: 0;
     color: #777;
-    font-size: 19px;
-    white-space: nowrap;
+    font-size: 16px;
+    overflow-wrap: anywhere;
 }
 
 .content-midweek__date,
@@ -138,10 +138,11 @@
 
 /* Títulos e tópicos */
 .line {
+    --line-column-gap: clamp(0px, calc(4vw - 48px), 12px);
     display: grid;
-    grid-template-columns: minmax(0, 60%) minmax(0, calc(40% - 16px));
+    grid-template-columns: minmax(0, 18fr) minmax(0, 7fr);
     align-items: center;
-    gap: 16px;
+    gap: var(--line-column-gap);
 }
 
 .content-midweek__section-heading {
@@ -166,30 +167,62 @@
 }
 
 .line > .content-midweek__topic {
-    justify-self: start;
+    grid-column: 1;
+    width: 100%;
 }
 
-.line--study {
+.line--president > .content-midweek__opening {
+    grid-column: 1;
+}
+
+.line > .content-midweek__participant-group {
+    grid-column: 2;
+    display: grid;
+    width: max-content;
+    grid-template-columns:
+        var(--participant-label-slot-width)
+        clamp(var(--participant-min-width), 26cqw, var(--participant-max-width));
+    align-items: center;
+    gap: 5px;
     position: relative;
+    right: clamp(0px, calc(16vw - 192px), 48px);
+    justify-self: end;
+}
+
+.content-midweek__participant-label-slot {
+    grid-column: 1;
+    display: grid;
+    width: var(--participant-label-slot-width);
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.content-midweek__participant-label-slot > .content-midweek__president-label,
+.content-midweek__participant-label-slot > .content-midweek__study-label {
+    grid-area: 1 / 1;
+    justify-self: end;
+    width: max-content;
+    padding-inline: 2px;
+    white-space: nowrap;
 }
 
 .line--study > .content-midweek__topic {
-    max-width: calc(100% - 166px);
+    max-width: 100%;
 }
 
 .content-midweek__study-label {
     display: none;
+    min-width: 0;
+    max-width: 100%;
+    margin-inline: 0;
     color: #777;
-    font-size: 19px;
+    font-size: 16px;
     white-space: nowrap;
 }
 
 .line--study .content-midweek__study-label {
     display: block;
-    position: absolute;
-    top: 50%;
-    left: calc(60% + 8px);
-    transform: translate(-100%, -50%);
+    overflow-wrap: anywhere;
 }
 
 .content-midweek__topic:focus,
@@ -206,7 +239,7 @@
     min-height: 36px;
     box-sizing: border-box;
     padding: 5px 8px;
-    margin-bottom: 6px;
+    margin: 0 0 6px;
     border: 1px solid transparent;
     border-radius: 8px;
     color: #000;
@@ -229,10 +262,9 @@
 
 /* Divs [contenttable="true"] */
 .content-midweek__participant {
-    flex: 0 1 auto;
-    width: max-content;
-    min-width: 300px;
-    max-width: 400px;
+    width: 100%;
+    min-width: 100%;
+    max-width: 100%;
     box-sizing: border-box;
     min-height: 36px;
     padding: 4px 8px;
@@ -245,9 +277,24 @@
     overflow: hidden;
     overflow-wrap: normal;
     white-space: nowrap;
-    text-overflow: clip;
-    transform: translateX(8px);
     box-shadow: 10px 0 24px -8px rgba(15, 31, 55, 0.24);
+}
+
+.content-midweek__participant-group > .content-midweek__participant {
+    grid-column: 2;
+    text-align: left;
+}
+
+@media screen {
+    .line > .content-midweek__participant-group {
+        gap: clamp(0px, calc(1.667vw - 20px), 5px);
+    }
+}
+
+@media screen and (min-width: 1500px) {
+    .line > .content-midweek__participant-group {
+        right: calc(48px + clamp(12px, 3vw, 32px));
+    }
 }
 
 .content-midweek__participant:focus {
@@ -255,15 +302,9 @@
     outline-offset: 1px;
 }
 
-.content-midweek [contenteditable="true"]:not(.content-midweek__topic):not(.content-midweek__participant) {
-    overflow-x: auto;
-    overflow-y: hidden;
-    overflow-wrap: normal;
-    white-space: nowrap;
-}
-
-.content-midweek .line--president [contenteditable="true"].content-midweek__opening {
-    overflow: hidden;
+.content-midweek [contenteditable="true"]:not(.content-midweek__participant) {
+    min-width: 0;
+    max-width: 100%;
     overflow-wrap: anywhere;
     white-space: normal;
 }
@@ -271,10 +312,9 @@
 /* Dimensões e ajustes para impressão */
 @media (max-width: 600px) {
     .content-midweek {
-        --midweek-side-rail: clamp(200px, 65vw, 240px);
-        width: calc(100vw - var(--app-sidebar-width) - var(--midweek-side-rail) - 24px);
+        width: calc(100vw - var(--app-sidebar-width) - var(--midweek-side-rail) - 16px);
         margin: 18px auto 20px;
-        padding: 24px 16px;
+        padding: 24px 0 24px 16px;
         transform: translateX(calc((var(--app-sidebar-width) + var(--midweek-side-rail)) / 2));
     }
 

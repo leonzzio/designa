@@ -5,24 +5,15 @@ export function participantTextFits(element, text) {
         throw new Error(`Não foi possível medir o texto do participante.`)
     }
 
-    const article = element.closest(`.content-midweek`)
-    if (!article) {
-        throw new Error(`O campo do participante não pertence a uma folha de meio de semana.`)
-    }
-
-    const articleStyle = getComputedStyle(article)
-    const maxWidth = Number.parseFloat(
-        articleStyle.getPropertyValue(`--participant-print-content-width`)
-    )
-    const printFontSize = Number.parseFloat(
-        articleStyle.getPropertyValue(`--participant-print-font-size`)
-    )
-    if (!Number.isFinite(maxWidth) || !Number.isFinite(printFontSize)) {
-        throw new Error(`Não foi possível determinar o limite de texto do participante.`)
-    }
-
     const elementStyle = getComputedStyle(element)
-    textMeasureContext.font = `${elementStyle.fontStyle} ${elementStyle.fontWeight} ${printFontSize}px ${elementStyle.fontFamily}`
+    const horizontalPadding = Number.parseFloat(elementStyle.paddingLeft)
+        + Number.parseFloat(elementStyle.paddingRight)
+    const maxWidth = element.clientWidth - horizontalPadding
+    if (!Number.isFinite(maxWidth) || maxWidth <= 0) {
+        throw new Error(`Não foi possível determinar a largura disponível para o texto do participante.`)
+    }
+
+    textMeasureContext.font = `${elementStyle.fontStyle} ${elementStyle.fontWeight} ${elementStyle.fontSize} ${elementStyle.fontFamily}`
     const normalizedText = text.replace(/\s+/gu, ` `)
     const letterSpacing = Number.parseFloat(elementStyle.letterSpacing) || 0
     const textWidth = textMeasureContext.measureText(normalizedText).width
