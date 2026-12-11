@@ -77,6 +77,10 @@ Para encontrá-lo, basta pesquisar por **Designa** e procurar pelo seguinte íco
 
 ![Ícone do Designa](screenshots/Designaicon.png)
 
+## Download
+
+[Baixar Designa 1.0.0 Beta](https://github.com/leonzzio/designa/releases/tag/mvp)
+
 ## Melhorias planejadas
 
 Algumas ideias para futuras versões do aplicativo (sem promessas, ok?):
